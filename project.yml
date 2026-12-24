@@ -34,6 +34,10 @@ targets:
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.productivity
+        NSFaceIDUsageDescription: Face ID opens your mailbox without your password. Your Mail key stays locked on this device.
+        # Only for a local Cloud and Mail stack in development (http://127.0.0.1); everything else needs HTTPS
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:

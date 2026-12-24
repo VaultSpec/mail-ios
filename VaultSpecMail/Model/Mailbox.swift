@@ -10,21 +10,40 @@ enum Place: Hashable, Sendable {
 }
 
 /// The mailbox the screens show. The sample inbox is held in memory: moves, rules and stars last until the app
-/// closes, as on the web and Android.
+/// closes, as on the web and Android. A signed-in one hands each change to `onState` and `onSettings`, which seal and
+/// save it (see LiveMail).
 @Observable
 final class Mailbox {
     let me: Person
     let contacts: [String]
+    /// Signed in, not the sample.
+    let live: Bool
     var messages: [Message]
     var sections: [MailSection] = Sorter.defaultSections
     var rules: [Rule]
+    @ObservationIgnored var onState: ((Message) -> Void)?
+    @ObservationIgnored var onSettings: (() -> Void)?
 
     init(_ sample: SampleMail) {
         me = sample.me
         contacts = sample.contacts
+        live = false
         messages = sample.messages.sorted { $0.date > $1.date }
         rules = sample.rules
     }
+
+    /// A signed-in mailbox, empty until the copy on the device and the server fill it. No rules until settings load,
+    /// as on the web.
+    init(me: Person) {
+        self.me = me
+        contacts = []
+        live = true
+        messages = []
+        rules = []
+    }
+
+    /// Your own addresses, for leaving yourself out of reply all.
+    var mine: [String] = []
 
     func placement(_ m: Message) -> Placement {
         Sorter.classify(m.sortable, rules: rules, sections: sections, contacts: contacts)
@@ -52,8 +71,43 @@ final class Mailbox {
 
     func update(_ id: String, _ change: (inout Message) -> Void) {
         guard let i = messages.firstIndex(where: { $0.id == id }) else { return }
+        let before = messages[i]
         change(&messages[i])
+        let after = messages[i]
+        if before.unread != after.unread || before.starred != after.starred || before.folder != after.folder
+            || before.sectionOverride != after.sectionOverride { onState?(after) }
     }
+
+    /// New and changed mail from a sync. A message already open keeps its decrypted body; its state comes from the server.
+    func synced(_ upserts: [Message], deletes: [String]) {
+        let gone = Set(deletes)
+        var byId = Dictionary(upserts.map { ($0.id, $0) }, uniquingKeysWith: { $1 })
+        let kept: [Message] = messages.filter { !gone.contains($0.id) }.map { m in
+            guard var u = byId.removeValue(forKey: m.id) else { return m }
+            if m.bodyLoaded { u.body = m.body; u.html = m.html; u.attachments = m.attachments; u.bodyLoaded = true }
+            return u
+        }
+        messages = (Array(byId.values) + kept).sorted { $0.date > $1.date }
+    }
+
+    /// Replaces a message with its whole decrypted self, keeping state changed while it was opening.
+    func loaded(_ full: Message) {
+        guard let i = messages.firstIndex(where: { $0.id == full.id }) else { return }
+        let now = messages[i]
+        var m = full
+        m.unread = now.unread; m.starred = now.starred; m.folder = now.folder; m.sectionOverride = now.sectionOverride
+        messages[i] = m
+    }
+
+    /// Sections and rules from the account's shared settings.
+    func apply(_ settings: VSM.Settings) {
+        sections = settings.sections
+        rules = settings.rules
+    }
+
+    var settings: VSM.Settings { VSM.Settings(sections: sections, rules: rules) }
+
+    func remove(_ id: String) { messages.removeAll { $0.id == id } }
 
     /// Move one message, or with `always` every message from its sender (a rule). Out of Spam too, as on the web.
     func move(_ m: Message, to sectionId: String, always: Bool) {
@@ -81,6 +135,7 @@ final class Mailbox {
             }
         }
         rules = Sorter.addRule(rules, rule)
+        onSettings?()
     }
 
     /// How many inbox messages each section holds now.

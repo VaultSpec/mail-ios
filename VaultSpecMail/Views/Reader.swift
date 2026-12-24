@@ -1,13 +1,18 @@
+import UniformTypeIdentifiers
 import SwiftUI
 
 /// One message, opened: the folder's choices, the subject, who it's from, the body, and why it's in its section.
 struct ReaderView: View {
     let box: Mailbox
     let ui: MailUI
+    let live: LiveMail?
     let message: Message
     /// Set on a phone, where the reader is its own screen.
     let onBack: (() -> Void)?
     @Environment(\.palette) private var p
+    @State private var saving: SavedFile?
+    /// Kept apart from `saving`, which the sheet clears as it closes, before it reports.
+    @State private var savingName = ""
 
     var body: some View {
         let m = message
@@ -38,14 +43,8 @@ struct ReaderView: View {
                         .padding(.top, Space.md)
                     }
                     sender(m).padding(.top, Space.xl)
-                    VStack(alignment: .leading, spacing: Space.lg) {
-                        ForEach(Array(m.body.enumerated()), id: \.offset) { _, para in
-                            Text(para).font(Fonts.bodyLarge).foregroundStyle(p.body).lineSpacing(3)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .textSelection(.enabled)
-                        }
-                    }
-                    .padding(.top, Space.xl)
+                    SenderNotes(message: m)
+                    content(m).padding(.top, Space.xl)
                     if !m.receipt.isEmpty { Receipt(rows: m.receipt).padding(.top, Space.xl) }
                     if !m.attachments.isEmpty { attachments(m).padding(.top, Space.xl) }
                     if m.folder == .inbox, let section {
@@ -60,9 +59,44 @@ struct ReaderView: View {
                 .padding(.bottom, 120)
             }
         }
+        .fileExporter(isPresented: Binding(get: { saving != nil }, set: { if !$0 { saving = nil } }),
+                      document: saving.map { DecryptedFile(file: $0.file) },
+                      contentType: saving.map { DecryptedFile(file: $0.file).contentType } ?? .data,
+                      defaultFilename: saving?.file.name) { result in
+            let name = savingName
+            saving = nil
+            if case .failure = result { ui.say("Couldn't save \(name)") } else { ui.say("Saved \(name)") }
+        }
     }
 
     // MARK: Parts
+
+    @ViewBuilder private func content(_ m: Message) -> some View {
+        if m.remote && !m.bodyLoaded {
+            let waiting = live?.notDownloaded.contains(m.id) == true
+            VStack(alignment: .leading, spacing: Space.md) {
+                ForEach(Array(m.body.enumerated()), id: \.offset) { _, para in
+                    Text(para).font(Fonts.bodyLarge).foregroundStyle(p.muted).fixedSize(horizontal: false, vertical: true)
+                }
+                HStack(spacing: Space.sm) {
+                    if waiting { PhIcon(.cloudSlash, size: 14, color: p.muted) } else { ProgressView().controlSize(.mini).tint(p.muted) }
+                    Text(waiting ? "Not on this \(deviceWord) yet. It opens when you're back online." : "Decrypting on this \(deviceWord)…")
+                        .font(Fonts.bodySmall).foregroundStyle(p.muted)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        } else if let html = m.html {
+            MailHTMLBody(messageId: m.id, html: html, sender: m.from.email)
+        } else {
+            VStack(alignment: .leading, spacing: Space.lg) {
+                ForEach(Array(m.body.enumerated()), id: \.offset) { _, para in
+                    Text(para).font(Fonts.bodyLarge).foregroundStyle(p.body).lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .textSelection(.enabled)
+                }
+            }
+        }
+    }
 
     private func toolbar(_ m: Message) -> some View {
         HStack(spacing: 0) {
@@ -121,31 +155,43 @@ struct ReaderView: View {
 
     private func attachments(_ m: Message) -> some View {
         VStack(spacing: Space.sm) {
-            ForEach(m.attachments, id: \.self) { a in
-                HStack(spacing: Space.md) {
-                    PhIcon(.fileText, size: 18, color: p.muted)
-                        .frame(width: 36, height: 36)
-                        .background(p.raised, in: .rect(cornerRadius: Radius.small))
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(a.name).font(Fonts.bodyMedium).foregroundStyle(p.text).lineLimit(1)
-                        Text("\(a.size) · encrypted").font(Fonts.bodySmall).foregroundStyle(p.muted)
+            ForEach(Array(m.attachments.enumerated()), id: \.offset) { _, a in
+                let canSave = a.index >= 0
+                Button {
+                    if canSave, let f = live?.file(m.id, a.index) { savingName = f.name; saving = SavedFile(file: f) }
+                } label: {
+                    HStack(spacing: Space.md) {
+                        PhIcon(.fileText, size: 18, color: p.muted)
+                            .frame(width: 36, height: 36)
+                            .background(p.raised, in: .rect(cornerRadius: Radius.small))
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(a.name).font(Fonts.bodyMedium).foregroundStyle(p.text).lineLimit(1)
+                            Text(canSave ? "\(a.size) · decrypted on this \(deviceWord)" : a.size.isEmpty ? "Encrypted" : "\(a.size) · encrypted")
+                                .font(Fonts.bodySmall).foregroundStyle(p.muted)
+                        }
+                        Spacer(minLength: 0)
+                        if canSave { PhIcon(.download, size: 18, color: p.muted) }
                     }
-                    Spacer(minLength: 0)
+                    .padding(Space.md)
+                    .background(p.surface, in: .rect(cornerRadius: Radius.small))
+                    .overlay(RoundedRectangle(cornerRadius: Radius.small).stroke(p.outline, lineWidth: 1))
+                    .contentShape(.rect(cornerRadius: Radius.small))
                 }
-                .padding(Space.md)
-                .background(p.surface, in: .rect(cornerRadius: Radius.small))
-                .overlay(RoundedRectangle(cornerRadius: Radius.small).stroke(p.outline, lineWidth: 1))
+                .buttonStyle(PressStyle())
+                .disabled(!canSave)
                 .accessibilityElement(children: .combine)
+                .accessibilityHint(canSave ? "Saves the file to Files" : "")
             }
         }
     }
 
     private func replies(_ m: Message) -> some View {
-        let others = (m.to + m.cc).count { $0.email.caseInsensitiveCompare(box.me.email) != .orderedSame }
+        let mine = box.mine.isEmpty ? [box.me.email] : box.mine
+        let others = (m.to + m.cc).count { p in !mine.contains { $0.caseInsensitiveCompare(p.email) == .orderedSame } }
         return FlowLayout(spacing: Space.sm) {
             PrimaryButton(title: m.folder == .sent ? "Write again" : "Reply", icon: .reply) { ui.later("Replying") }
             if m.folder != .sent && others > 0 { SecondaryButton(title: "Reply all", icon: .replyAll) { ui.later("Replying") } }
-            SecondaryButton(title: "Forward", icon: .forward) { ui.later("Forwarding") }
+            if !m.remote || m.bodyLoaded { SecondaryButton(title: "Forward", icon: .forward) { ui.later("Forwarding") } }
         }
     }
 
@@ -311,5 +357,41 @@ struct FlowLayout: Layout {
             x += size.width + spacing
             row = max(row, size.height)
         }
+    }
+}
+
+/// Warnings about the sender, from the checks made when the message arrived, and delivery failures.
+private struct SenderNotes: View {
+    let message: Message
+    @Environment(\.palette) private var p
+
+    var body: some View {
+        let m = message
+        let domain = m.from.email.split(separator: "@").last.map(String.init) ?? m.from.email
+        if let b = m.bounce {
+            note(.undo, danger: false, Text("\(Text(b.permanent ? "Not delivered" : "Delivery delayed").fontWeight(.semibold))\(b.recipients.isEmpty ? "" : " to \(b.recipients.joined(separator: ", "))")\(Text(b.status.map { " · code \($0)" } ?? "").foregroundStyle(p.muted))"))
+        }
+        if let a = m.auth {
+            if a.spoofedVaultSpec {
+                note(.shieldWarning, danger: true, Text("\(Text("Fake sender. ").fontWeight(.semibold))This claims to be from a VaultSpec address but came from outside VaultSpec. Don't reply or click its links."))
+            } else if a.dmarc == "fail" {
+                note(.shieldWarning, danger: true, Text("\(Text("Sender not confirmed. ").fontWeight(.semibold))\(domain) says this message didn't come from them."))
+            } else if a.spf == "fail" && a.dkim != "pass" {
+                note(.shieldWarning, danger: false, Text("We couldn't confirm this came from \(domain). Be careful with links and attachments."))
+            }
+        }
+    }
+
+    private func note(_ icon: Ph, danger: Bool, _ text: Text) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            PhIcon(icon, size: 16, color: danger ? p.danger : p.muted).padding(.top, 1)
+            text.font(Fonts.bodySmall).foregroundStyle(danger ? p.text : p.body).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 14).padding(.vertical, 12)
+        .background(danger ? p.danger.opacity(0.12) : p.surface, in: .rect(cornerRadius: Radius.small))
+        .overlay(RoundedRectangle(cornerRadius: Radius.small).stroke(danger ? p.danger.opacity(0.35) : p.outline, lineWidth: 1))
+        .padding(.top, Space.lg)
+        .accessibilityElement(children: .combine)
     }
 }

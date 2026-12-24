@@ -57,12 +57,18 @@ struct DrawerContent: View {
                             Text(box.me.email).font(Fonts.bodySmall).foregroundStyle(p.muted).lineLimit(1)
                         }
                         Spacer(minLength: 0)
-                        ToolButton(icon: .signOut, label: "Leave sample mail", action: onLeave)
+                        if box.live {
+                            ToolButton(icon: .signOut, label: "Sign out") { ui.drawerOpen = false; ui.confirmSignOut = true }
+                        } else {
+                            ToolButton(icon: .signOut, label: "Leave sample mail", action: onLeave)
+                        }
                     }
                     .padding(.horizontal, Space.sm)
-                    Text("Sample mail: every person and message here is made up.")
-                        .font(Fonts.bodySmall).foregroundStyle(p.muted)
-                        .padding(.horizontal, Space.sm).padding(.top, Space.md)
+                    if !box.live {
+                        Text("Sample mail: every person and message here is made up.")
+                            .font(Fonts.bodySmall).foregroundStyle(p.muted)
+                            .padding(.horizontal, Space.sm).padding(.top, Space.md)
+                    }
                 }
                 .padding(.horizontal, Space.md)
                 .padding(.vertical, Space.lg)

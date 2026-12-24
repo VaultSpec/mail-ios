@@ -10,7 +10,7 @@ struct VaultSpecMailApp: App {
         let args = ProcessInfo.processInfo.arguments
         // -demo opens the sample mailbox straight away (screenshots, the simulator); -resetTour shows the tour again
         if args.contains("-resetTour") { TourSeen.reset() }
-        _model = State(initialValue: AccountModel(start: args.contains("-demo") ? .sample : .welcome))
+        _model = State(initialValue: AccountModel(start: args.contains("-demo") ? .sample : nil))
     }
 
     var body: some Scene {
@@ -36,10 +36,27 @@ struct MailRoot: View {
             case .twoFactor(let pending): TwoFactorView(model: model, pending: pending)
             case .signUp: SignUpView(model: model)
             case .recoveryKey(let signedIn, let key): RecoveryKeyView(model: model, signedIn: signedIn, recoveryKey: key)
-            case .signedIn(let signedIn): SignedInView(model: model, signedIn: signedIn)
-            case .sample: MailApp(onLeave: { model.go(.welcome) })
+            case .offerBiometrics(let live): OfferBiometricsView(model: model, live: live)
+            case .locked(let name, let biometrics, let note): LockedView(model: model, name: name, biometrics: biometrics, note: note)
+            case .sample: MailApp(live: nil, onLeave: { model.go(.welcome) }, onSignOut: {})
+            case .open(let live):
+                MailApp(live: live, onLeave: { model.lock() }, onSignOut: { await model.signOut() })
+                    .id(live.account.id)
             }
         }
         .animation(.easeInOut(duration: 0.2), value: model.screen.key)
+        // Mail locks itself after ten minutes out of sight; the keys leave memory until Face ID or the password
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .background: leftAt = .now
+            case .active:
+                if let left = leftAt, Date.now.timeIntervalSince(left) >= 600 { model.lock() }
+                leftAt = nil
+            default: break
+            }
+        }
     }
+
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var leftAt: Date?
 }

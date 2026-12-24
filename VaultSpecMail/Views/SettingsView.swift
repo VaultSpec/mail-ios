@@ -4,6 +4,7 @@ import SwiftUI
 /// with signing in to a real mailbox.
 struct SettingsView: View {
     let ui: MailUI
+    let live: LiveMail?
     let menu: (() -> Void)?
     let onTour: () -> Void
     @Environment(\.palette) private var p
@@ -72,10 +73,14 @@ struct SettingsView: View {
                 }
 
                 SettingsGroup(title: "Account", icon: .user) {
-                    Text("This is sample mail. Sign in to see your account, addresses, domains and security here.")
-                        .font(Fonts.bodySmall).foregroundStyle(p.muted)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, Space.lg).padding(.vertical, Space.md)
+                    if let live {
+                        account(live)
+                    } else {
+                        Text("This is sample mail. Sign in to see your account, addresses, domains and security here.")
+                            .font(Fonts.bodySmall).foregroundStyle(p.muted)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, Space.lg).padding(.vertical, Space.md)
+                    }
                 }
 
                 Text("VaultSpec Mail \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
@@ -87,6 +92,43 @@ struct SettingsView: View {
             .padding(.bottom, Space.xxl)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+    }
+}
+
+extension SettingsView {
+    /// Who is signed in, Face ID, and signing out. Addresses, password and recovery come with the full settings.
+    @ViewBuilder func account(_ live: LiveMail) -> some View {
+        let s = live.session
+        VStack(alignment: .leading, spacing: 2) {
+            Text(s.name).font(Fonts.bodyMedium.weight(.semibold)).foregroundStyle(p.text)
+            Text(s.addresses.joined(separator: " · ")).font(Fonts.bodySmall).foregroundStyle(p.muted).fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Space.lg).padding(.vertical, Space.md)
+        .accessibilityElement(children: .combine)
+        let biometry = s.device.biometry
+        if biometry != .none {
+            Hairline()
+            Toggle(isOn: Binding(get: { live.biometricsOn }, set: { live.setBiometrics($0) })) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Unlock with \(biometry.word)").font(Fonts.bodyMedium.weight(.semibold)).foregroundStyle(p.text)
+                    Text("Otherwise Mail asks for your password when it opens").font(Fonts.bodySmall).foregroundStyle(p.muted)
+                }
+            }
+            .tint(p.accent)
+            .padding(.horizontal, Space.lg).padding(.vertical, Space.md)
+        }
+        Hairline()
+        Button { ui.confirmSignOut = true } label: {
+            HStack(spacing: Space.md) {
+                PhIcon(.signOut, size: 18, color: p.danger)
+                Text("Sign out").font(Fonts.bodyMedium.weight(.semibold)).foregroundStyle(p.danger)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, Space.lg).frame(minHeight: 52)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 }
 

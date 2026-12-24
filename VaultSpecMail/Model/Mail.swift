@@ -1,7 +1,7 @@
 import Foundation
 
 /// Where a message lives. Sections only apply in the inbox.
-enum Folder: String, CaseIterable, Sendable {
+nonisolated enum Folder: String, CaseIterable, Sendable {
     case inbox, drafts, sent, archive, spam, trash
 
     var label: String {
@@ -27,14 +27,16 @@ enum Folder: String, CaseIterable, Sendable {
     }
 }
 
-struct Attachment: Codable, Equatable, Hashable, Sendable {
+nonisolated struct Attachment: Codable, Equatable, Hashable, Sendable {
     var name: String
     var size: String
     var type: String = ""
+    /// Finds the decrypted bytes of a signed-in message's file (held in memory only, see MailSession.file).
+    var index = -1
 }
 
 /// A decrypted message as the app shows it. The same shape as the web's Message and Android's data/Mail.kt.
-struct Message: Equatable, Identifiable, Sendable {
+nonisolated struct Message: Equatable, Identifiable, Sendable {
     var id: String
     var from: Person
     var to: [Person] = []
@@ -53,6 +55,20 @@ struct Message: Equatable, Identifiable, Sendable {
     var listUnsubscribe = false
     /// Set when you move one message without making a rule.
     var sectionOverride: String? = nil
+    /// inbox, sent or draft: how the Mail server stored it.
+    var kind = "inbox"
+    /// Sender checks made when it arrived, and delivery-failure details.
+    var auth: VSM.Auth? = nil
+    var bounce: VSM.Bounce? = nil
+    /// Threading headers, for replies (phase 4).
+    var messageId: String? = nil
+    var inReplyTo: String? = nil
+    var references: [String] = []
+    /// Came from the Mail server (not sample data); `bodyLoaded` once the whole message was decrypted here.
+    var remote = false
+    var bodyLoaded = false
+    /// The message's HTML, cleaned, in memory only while Mail is open (shown in the locked-down viewer).
+    var html: String? = nil
 
     var sortable: Sortable { Sortable(from: from, subject: subject, listUnsubscribe: listUnsubscribe, sectionOverride: sectionOverride) }
 

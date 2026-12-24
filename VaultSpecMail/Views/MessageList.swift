@@ -8,6 +8,7 @@ private enum Filter: String, CaseIterable {
 struct MessageList: View {
     let box: Mailbox
     let ui: MailUI
+    let live: LiveMail?
     let onMenu: (() -> Void)?
     let showCompose: Bool
     @Environment(\.palette) private var p
@@ -51,7 +52,7 @@ struct MessageList: View {
                 header
                 Hairline()
                 if shown.isEmpty {
-                    EmptyList(nothingHere: all.isEmpty, title: title)
+                    EmptyList(nothingHere: all.isEmpty, title: title, emptyMailbox: box.live && box.messages.isEmpty, syncing: live?.status == .syncing)
                 }
                 ForEach(shown) { m in
                     MessageRow(message: m, selected: m.id == ui.openId) { open(m) }
@@ -61,6 +62,7 @@ struct MessageList: View {
             .padding(.bottom, 120)
         }
         .scrollDismissesKeyboard(.immediately)
+        .refreshable(enabled: live != nil) { await live?.refresh() }
         .overlay(alignment: .bottomTrailing) {
             if showCompose {
                 PrimaryButton(title: "New message", icon: .penLine, tall: true) { ui.later("Writing messages") }
@@ -90,6 +92,17 @@ struct MessageList: View {
             .frame(minHeight: 56)
             if let description {
                 Text(description).font(Fonts.bodyMedium).foregroundStyle(p.muted).fixedSize(horizontal: false, vertical: true)
+            }
+            if live?.status == .offline {
+                HStack(spacing: Space.sm) {
+                    PhIcon(.cloudSlash, size: 16, color: p.muted)
+                    Text("Offline. Showing the mail kept on this \(deviceWord).").font(Fonts.bodySmall).foregroundStyle(p.muted)
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, Space.md).padding(.vertical, Space.sm)
+                .background(p.raised, in: .rect(cornerRadius: Radius.small))
+                .padding(.top, Space.md)
+                .accessibilityElement(children: .combine)
             }
             SearchField(text: $query, placeholder: "Search \(title.isEmpty ? "mail" : title)").padding(.top, Space.lg)
             ScrollView(.horizontal, showsIndicators: false) {
@@ -121,14 +134,23 @@ private struct MaybeTourTarget: ViewModifier {
 private struct EmptyList: View {
     let nothingHere: Bool
     let title: String
+    var emptyMailbox = false
+    var syncing = false
     @Environment(\.palette) private var p
 
     var body: some View {
         VStack(spacing: Space.xs) {
             PhIcon(.tray, size: 28, color: p.faint).padding(.bottom, Space.sm)
-            Text(nothingHere ? "Nothing in \(title)" : "No mail matches").font(Fonts.titleSmall).foregroundStyle(p.text)
-            Text(nothingHere ? "Mail you move here, or that a rule sends here, shows up in this list." : "Try another word, or clear the filter.")
-                .font(Fonts.bodySmall).foregroundStyle(p.muted).multilineTextAlignment(.center)
+            if emptyMailbox && nothingHere {
+                Text(syncing ? "Getting your mail" : "No mail yet").font(Fonts.titleSmall).foregroundStyle(p.text)
+                Text(syncing ? "Each message is decrypted on this \(deviceWord) as it arrives."
+                             : "Mail sent to your addresses lands here, sorted on this \(deviceWord). Pull down to check again.")
+                    .font(Fonts.bodySmall).foregroundStyle(p.muted).multilineTextAlignment(.center)
+            } else {
+                Text(nothingHere ? "Nothing in \(title)" : "No mail matches").font(Fonts.titleSmall).foregroundStyle(p.text)
+                Text(nothingHere ? "Mail you move here, or that a rule sends here, shows up in this list." : "Try another word, or clear the filter.")
+                    .font(Fonts.bodySmall).foregroundStyle(p.muted).multilineTextAlignment(.center)
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, Space.xl)
@@ -172,7 +194,7 @@ struct MessageRow: View {
                         Text("\(Text(m.subject).foregroundStyle(m.unread ? p.text : p.body).fontWeight(m.unread ? .semibold : .regular))\(Text(m.preview.isEmpty ? "" : " — \(m.preview)").foregroundStyle(p.muted))")
                             .font(Fonts.bodySmall)
                             .lineLimit(1)
-                        if !m.attachments.isEmpty {
+                        if !m.attachments.isEmpty && (!m.remote || m.bodyLoaded) {
                             HStack(spacing: Space.xs) {
                                 PhIcon(.paperclip, size: 13, color: p.muted)
                                 Text(m.attachments.count == 1 ? m.attachments[0].name : "\(m.attachments.count) files")
@@ -209,5 +231,12 @@ private struct RowPressStyle: ButtonStyle {
     @Environment(\.palette) private var p
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.background(configuration.isPressed ? p.pressed : .clear)
+    }
+}
+
+private extension View {
+    /// Pull to refresh only where there's something to refresh.
+    @ViewBuilder func refreshable(enabled: Bool, action: @escaping @Sendable () async -> Void) -> some View {
+        if enabled { refreshable(action: action) } else { self }
     }
 }

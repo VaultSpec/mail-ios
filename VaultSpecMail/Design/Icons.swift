@@ -3,7 +3,7 @@ import SwiftUI
 /// Phosphor Icons 2.1, regular weight (MIT, https://phosphoricons.com; licence in licenses/MIT-Phosphor.txt): the same
 /// icons and the same names as Mail for Android (ui/Ph.kt) and the web. Template SVGs in Assets.xcassets as
 /// `ph.<phosphor name>`, tinted with `foregroundStyle`.
-enum Ph: String {
+nonisolated enum Ph: String {
     case archive, at, globe, gear, shieldCheck = "shield-check", arrowLeft = "arrow-left", check, fileText = "file-text"
     case tray, info, lock, signOut = "sign-out", envelopeOpen = "envelope-open", list, paperclip
     case penLine = "pencil-simple-line", pencil = "pencil-simple", plus

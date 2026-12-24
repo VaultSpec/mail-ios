@@ -1,7 +1,7 @@
 import Foundation
 
 /// A section of the inbox. The same JSON as the web app's shared settings.
-struct MailSection: Codable, Equatable, Hashable, Sendable, Identifiable {
+nonisolated struct MailSection: Codable, Equatable, Hashable, Sendable, Identifiable {
     var id: String
     var name: String
     /// "var(--text)" for Primary (the text colour), otherwise #rrggbb.
@@ -11,9 +11,26 @@ struct MailSection: Codable, Equatable, Hashable, Sendable, Identifiable {
     var description: String
     var builtin: Bool
     var hidden: Bool
+
+    init(id: String, name: String, color: String, icon: String?, description: String, builtin: Bool, hidden: Bool) {
+        self.id = id; self.name = name; self.color = color; self.icon = icon
+        self.description = description; self.builtin = builtin; self.hidden = hidden
+    }
+
+    /// Settings saved by older versions may lack the later fields.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        name = try c.decode(String.self, forKey: .name)
+        color = try c.decodeIfPresent(String.self, forKey: .color) ?? Sorter.textColor
+        icon = try c.decodeIfPresent(String.self, forKey: .icon)
+        description = try c.decodeIfPresent(String.self, forKey: .description) ?? ""
+        builtin = try c.decodeIfPresent(Bool.self, forKey: .builtin) ?? false
+        hidden = try c.decodeIfPresent(Bool.self, forKey: .hidden) ?? false
+    }
 }
 
-struct Rule: Codable, Equatable, Hashable, Sendable, Identifiable {
+nonisolated struct Rule: Codable, Equatable, Hashable, Sendable, Identifiable {
     var id: String
     /// sender, domain or subject
     var kind: String
@@ -22,9 +39,23 @@ struct Rule: Codable, Equatable, Hashable, Sendable, Identifiable {
     /// you or default
     var source: String
     var enabled: Bool
+
+    init(id: String, kind: String, value: String, sectionId: String, source: String, enabled: Bool) {
+        self.id = id; self.kind = kind; self.value = value; self.sectionId = sectionId; self.source = source; self.enabled = enabled
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        kind = try c.decode(String.self, forKey: .kind)
+        value = try c.decode(String.self, forKey: .value)
+        sectionId = try c.decode(String.self, forKey: .sectionId)
+        source = try c.decodeIfPresent(String.self, forKey: .source) ?? "you"
+        enabled = try c.decodeIfPresent(Bool.self, forKey: .enabled) ?? true
+    }
 }
 
-struct Person: Codable, Equatable, Hashable, Sendable {
+nonisolated struct Person: Codable, Equatable, Hashable, Sendable {
     var name: String = ""
     var email: String
 
@@ -44,14 +75,14 @@ struct Person: Codable, Equatable, Hashable, Sendable {
 }
 
 /// What the sorter reads from a decrypted message.
-struct Sortable: Equatable, Sendable {
+nonisolated struct Sortable: Equatable, Sendable {
     var from: Person
     var subject: String
     var listUnsubscribe = false
     var sectionOverride: String? = nil
 }
 
-struct Placement: Equatable, Sendable {
+nonisolated struct Placement: Equatable, Sendable {
     var sectionId: String
     var reason: String
     var ruleId: String? = nil
@@ -60,7 +91,7 @@ struct Placement: Equatable, Sendable {
 /// On-device sorting: a port of vaultspec-mail web/src/sorter.ts (and Android sort/Sorter.kt). Runs after a message
 /// is decrypted, so the server never learns a message's section. Order: a message you moved by hand, then your rules
 /// (top first), then the built-in heuristics. spec/sorter-vectors.json (made from the web code) checks the answers.
-enum Sorter {
+nonisolated enum Sorter {
     static let textColor = "var(--text)"
 
     /// Colours offered for new sections, in the web app's order.

@@ -254,6 +254,7 @@ struct RecoveryKeyView: View {
     @Environment(\.palette) private var p
     @State private var saved = false
     @State private var copied = false
+    @State private var work = Work()
 
     private var address: String { signedIn.account.mainAddress ?? signedIn.account.username ?? "" }
 
@@ -294,9 +295,12 @@ struct RecoveryKeyView: View {
             }
             .padding(.top, Space.md)
             CheckRow(on: $saved, label: "I've saved my recovery key somewhere safe.").padding(.top, Space.lg)
-            PrimaryButton(title: "Open my mailbox", tall: true, fill: true) { if saved { model.finishSignUp(signedIn) } }
-                .disabled(!saved)
-                .padding(.top, Space.lg)
+            ErrorText(text: work.error)
+            PrimaryButton(title: work.busyText ?? "Open my mailbox", tall: true, fill: true) {
+                if saved { work.run(busyText: "Opening your mailbox…") { try await model.finishSignUp(signedIn) } }
+            }
+            .disabled(!saved)
+            .padding(.top, Space.lg)
         }
         .task(id: copied) {
             guard copied else { return }
@@ -316,29 +320,120 @@ struct RecoveryKeyView: View {
     }
 }
 
-/// Signed in. Opening real mail on iPhone and iPad comes in the next version; until then this says so plainly.
-struct SignedInView: View {
+/// After the first sign-in on a device that has Face ID or Touch ID: keep the Mail key behind it, or ask for the
+/// password each time.
+struct OfferBiometricsView: View {
     let model: AccountModel
-    let signedIn: SignedIn
+    let live: MailSession
     @Environment(\.palette) private var p
-    @State private var leaving = false
+    @State private var error: String?
+
+    private var word: String { model.device.biometry.word }
 
     var body: some View {
         AuthPage(onBack: nil) {
-            PhIcon(.envelopeOpen, size: 30, color: p.text)
-                .frame(width: 64, height: 64)
-                .background(p.raised, in: .rect(cornerRadius: Radius.large))
+            BiometryMark(biometry: model.device.biometry).padding(.top, Space.xl)
+            AuthTitle(title: "Open Mail with \(word)?",
+                      lede: "Your Mail key is locked on this \(deviceWord) with a key kept in its secure hardware, which only \(word) can use. Without it, Mail asks for your password each time it opens.")
                 .padding(.top, Space.xl)
-            AuthTitle(title: "You're signed in", lede: nil).padding(.top, Space.xl)
-            Text("Signed in as \(Text(signedIn.account.mainAddress ?? signedIn.account.username ?? model.lastName).fontWeight(.semibold).foregroundStyle(p.text)). Opening your mail on this \(deviceWord) comes in the next version of Mail. Until then, read it at mail.vaultspec.me or in Mail for Android.")
-                .font(Fonts.bodyMedium).foregroundStyle(p.muted)
-            PrimaryButton(title: "Look around with sample mail", tall: true, fill: true) { model.go(.sample) }.padding(.top, Space.xl)
-            SecondaryButton(title: leaving ? "Signing out…" : "Sign out", tall: true, fill: true) {
-                guard !leaving else { return }
-                leaving = true
-                Task { await model.signOut(signedIn) }
+            ErrorText(text: error)
+            PrimaryButton(title: "Use \(word)", tall: true, fill: true) {
+                error = nil
+                do { try model.enableBiometrics(live) } catch { self.error = "This \(deviceWord) couldn't set that up. You can keep using your password." }
             }
             .padding(.top, Space.md)
+            SecondaryButton(title: "Not now", tall: true, fill: true) { model.declineBiometrics(live) }.padding(.top, Space.md)
+        }
+    }
+}
+
+/// Opened before on this device: the keys are out of memory until Face ID, Touch ID or the password.
+struct LockedView: View {
+    let model: AccountModel
+    let name: String
+    let biometrics: Bool
+    let note: String?
+    @Environment(\.palette) private var p
+    @State private var password = ""
+    @State private var work = Work()
+    @State private var leaving = false
+    @FocusState private var focused: Bool
+
+    private var word: String { model.device.biometry.word }
+
+    var body: some View {
+        AuthPage(onBack: nil) {
+            PhIcon(.lockKey, size: 28, color: p.text)
+                .frame(width: 64, height: 64)
+                .background(p.raised, in: .rect(cornerRadius: Radius.large))
+                .padding(.top, Space.lg)
+            AuthTitle(title: "Mail is locked", lede: nil).padding(.top, Space.xl)
+            Text("Signed in as \(Text(name).fontWeight(.semibold).foregroundStyle(p.text)). Unlock to open your mailbox on this \(deviceWord).")
+                .font(Fonts.bodyMedium).foregroundStyle(p.muted)
+            if biometrics {
+                PrimaryButton(title: work.busy ? "Opening your mailbox…" : "Unlock with \(word)", tall: true, fill: true) { biometric() }
+                    .padding(.top, Space.lg)
+                Text("Or use your password").font(Fonts.labelMedium).foregroundStyle(p.muted).padding(.top, Space.lg)
+            }
+            FieldLabel("Password")
+            InputField(text: $password, label: "Password", secret: true, content: .password)
+                .focused($focused)
+                .submitLabel(.go)
+                .onSubmit(submit)
+            ErrorText(text: work.error ?? note)
+            Group {
+                if biometrics {
+                    SecondaryButton(title: work.busy ? "Opening your mailbox…" : "Unlock", tall: true, fill: true, action: submit)
+                } else {
+                    PrimaryButton(title: work.busy ? "Opening your mailbox…" : "Unlock", tall: true, fill: true, action: submit)
+                }
+            }
+            .padding(.top, Space.sm)
+            LinkButton(title: leaving ? "Signing out…" : "Use another account") {
+                guard !leaving else { return }
+                leaving = true
+                Task { await model.forgetAccount() }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.top, Space.lg)
+        }
+        .task {
+            if biometrics { biometric() } else { focused = true }
+        }
+    }
+
+    private func biometric() { work.run { try await model.unlockWithBiometrics() } }
+
+    private func submit() {
+        guard !password.isEmpty else { return }
+        work.run { try await model.unlockWithPassword(password) }
+    }
+}
+
+private struct BiometryMark: View {
+    let biometry: Device.Biometry
+    @Environment(\.palette) private var p
+
+    var body: some View {
+        Group {
+            if biometry == .touchID {
+                PhIcon(.fingerprint, size: 30, color: p.text)
+            } else {
+                Image(systemName: biometry == .opticID ? "opticid" : "faceid").font(.system(size: 30, weight: .light)).foregroundStyle(p.text)
+            }
+        }
+        .frame(width: 64, height: 64)
+        .background(p.raised, in: .rect(cornerRadius: Radius.large))
+        .accessibilityHidden(true)
+    }
+}
+
+extension Device.Biometry {
+    var word: String {
+        switch self {
+        case .touchID: "Touch ID"
+        case .opticID: "Optic ID"
+        default: "Face ID"
         }
     }
 }

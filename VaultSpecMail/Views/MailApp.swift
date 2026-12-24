@@ -19,6 +19,8 @@ final class MailUI {
     var toast: Toast?
     var moving: Message?
     var confirmDelete: Message?
+    var confirmSignOut = false
+    /// A file of an open message being saved to Files.
 
     func say(_ text: String, undo: (() -> Void)? = nil) { toast = Toast(text: text, undo: undo) }
     func later(_ what: String) { say("\(what) comes in a later update.") }
@@ -34,16 +36,42 @@ enum MailLayout {
     }
 }
 
-/// The mailbox, for now the sample one. `onLeave` goes back to the welcome screen.
+/// Made cheaply each time the view is; the mailbox itself only once, by the copy SwiftUI keeps.
+@Observable
+final class MailboxHolder {
+    @ObservationIgnored private let session: MailSession?
+    @ObservationIgnored lazy var live: LiveMail? = session.map { LiveMail($0) }
+    @ObservationIgnored lazy var box: Mailbox = live?.box ?? Mailbox(SampleMail.bundled())
+
+    init(_ session: MailSession?) { self.session = session }
+}
+
+/// A decrypted file on its way to Files.
+struct SavedFile: Identifiable {
+    let id = UUID()
+    let file: MimeReader.File
+}
+
+/// The mailbox: signed in (`live`), or the sample one. `onLeave` leaves the sample; `onSignOut` signs out.
 struct MailApp: View {
     let onLeave: () -> Void
-    @State private var box = Mailbox(SampleMail.bundled())
+    let onSignOut: () async -> Void
+    @State private var holder: MailboxHolder
     @State private var ui = MailUI()
     @State private var targets = TourTargets()
     @Environment(\.palette) private var p
     @Environment(\.accessibilityReduceMotion) private var reduced
+    @Environment(\.scenePhase) private var scenePhase
 
-    private let who = "sample"
+    init(live: MailSession?, onLeave: @escaping () -> Void, onSignOut: @escaping () async -> Void) {
+        self.onLeave = onLeave
+        self.onSignOut = onSignOut
+        _holder = State(initialValue: MailboxHolder(live))
+    }
+
+    private var box: Mailbox { holder.box }
+    private var live: LiveMail? { holder.live }
+    private var who: String { live?.session.account.id ?? "sample" }
 
     var body: some View {
         GeometryReader { geo in
@@ -85,19 +113,44 @@ struct MailApp: View {
         .confirmationDialog("Delete forever?", isPresented: Binding(get: { ui.confirmDelete != nil }, set: { if !$0 { ui.confirmDelete = nil } }),
                             titleVisibility: .visible, presenting: ui.confirmDelete) { m in
             Button("Delete forever", role: .destructive) {
-                box.messages.removeAll { $0.id == m.id }
-                if ui.openId == m.id { ui.openId = nil }
-                ui.say("Deleted forever")
+                Task {
+                    if let live { guard await live.remove(m.id) else { return } } else { box.remove(m.id) }
+                    if ui.openId == m.id { ui.openId = nil }
+                    ui.say("Deleted forever")
+                }
             }
             Button("Cancel", role: .cancel) {}
         } message: { m in
             Text("\"\(m.subject)\" is removed from every device and from the server. This can't be undone.")
         }
-        .task {
-            // The guided look around: once per mailbox on this device, and again from Settings
-            guard !TourSeen.get(who) else { return }
+        .confirmationDialog("Sign out of Mail?", isPresented: $ui.confirmSignOut, titleVisibility: .visible) {
+            Button("Sign out", role: .destructive) { Task { await onSignOut() } }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Your mail and keys are erased from this \(deviceWord). They stay in your account.")
+        }
+        .task(id: box.messages.isEmpty) {
+            // The guided look around: once per mailbox on this device (a signed-in one once its mail is here), and again from Settings
+            guard !(box.live && box.messages.isEmpty), !TourSeen.get(who), !ui.touring else { return }
             try? await Task.sleep(for: .milliseconds(700))
+            if Task.isCancelled { return }
             withAnimation { ui.touring = true }
+        }
+        // Signed in: new mail is checked every 15 seconds while Mail is on screen; the open message is fetched and decrypted
+        .task(id: scenePhase == .active) {
+            guard let live, scenePhase == .active else { return }
+            await live.start()
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(15))
+                if Task.isCancelled { return }
+                await live.sync()
+            }
+        }
+        .onChange(of: ui.openId, initial: true) { _, id in live?.openBody(id) }
+        .onChange(of: live?.problem) { _, said in
+            guard let said else { return }
+            ui.say(said)
+            live?.problem = nil
         }
     }
 
@@ -109,15 +162,9 @@ struct MailApp: View {
                 .background(p.background.ignoresSafeArea())
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(item: $ui.openId) { id in
-                    Group {
-                        if let m = box.message(id) {
-                            ReaderView(box: box, ui: ui, message: m, onBack: { ui.openId = nil })
-                        } else {
-                            ReaderEmpty()
-                        }
-                    }
-                    .toolbar(.hidden, for: .navigationBar)
-                    .background(p.background)
+                    PhoneReader(box: box, ui: ui, live: live, id: id)
+                        .toolbar(.hidden, for: .navigationBar)
+                        .background(p.background)
                 }
         }
     }
@@ -126,9 +173,9 @@ struct MailApp: View {
         HStack(spacing: 0) {
             Group {
                 if ui.place == .settings {
-                    SettingsView(ui: ui, menu: { openDrawer() }, onTour: replayTour)
+                    SettingsView(ui: ui, live: live, menu: { openDrawer() }, onTour: replayTour)
                 } else {
-                    MessageList(box: box, ui: ui, onMenu: { openDrawer() }, showCompose: true)
+                    MessageList(box: box, ui: ui, live: live, onMenu: { openDrawer() }, showCompose: true)
                 }
             }
             .frame(width: ui.place == .settings ? nil : 360)
@@ -146,9 +193,9 @@ struct MailApp: View {
                 .background(p.side.ignoresSafeArea())
             Hairline(vertical: true).ignoresSafeArea()
             if ui.place == .settings {
-                SettingsView(ui: ui, menu: nil, onTour: replayTour)
+                SettingsView(ui: ui, live: live, menu: nil, onTour: replayTour)
             } else {
-                MessageList(box: box, ui: ui, onMenu: nil, showCompose: false).frame(width: 380)
+                MessageList(box: box, ui: ui, live: live, onMenu: nil, showCompose: false).frame(width: 380)
                 Hairline(vertical: true).ignoresSafeArea()
                 readerPane
             }
@@ -158,7 +205,7 @@ struct MailApp: View {
     private var readerPane: some View {
         Group {
             if let m = box.message(ui.openId) {
-                ReaderView(box: box, ui: ui, message: m, onBack: nil).id(m.id)
+                ReaderView(box: box, ui: ui, live: live, message: m, onBack: nil).id(m.id)
             } else {
                 ReaderEmpty()
             }
@@ -168,9 +215,9 @@ struct MailApp: View {
 
     @ViewBuilder private var listOrSettings: some View {
         if ui.place == .settings {
-            SettingsView(ui: ui, menu: { openDrawer() }, onTour: replayTour)
+            SettingsView(ui: ui, live: live, menu: { openDrawer() }, onTour: replayTour)
         } else {
-            MessageList(box: box, ui: ui, onMenu: { openDrawer() }, showCompose: true)
+            MessageList(box: box, ui: ui, live: live, onMenu: { openDrawer() }, showCompose: true)
         }
     }
 
@@ -217,7 +264,7 @@ struct MailApp: View {
         }
         return [
             TourStep(title: "A quick look around",
-                     text: "This sample mailbox sorts and opens mail on this \(deviceWord). Here's where things are; it takes under a minute.",
+                     text: "\(box.live ? "Your mailbox" : "This sample mailbox") sorts and opens mail on this \(deviceWord). Here's where things are; it takes under a minute.",
                      before: {
                          drawer(false)
                          if ui.place != primary { ui.place = primary }
@@ -300,5 +347,22 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
 
     public func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         viewControllers.count > 1
+    }
+}
+
+/// The pushed reader looks the message up in its own body, so it follows the message as it changes (its body
+/// arriving, read, starred); a destination closure alone isn't run again when the mailbox changes.
+private struct PhoneReader: View {
+    let box: Mailbox
+    let ui: MailUI
+    let live: LiveMail?
+    let id: String
+
+    var body: some View {
+        if let m = box.message(id) {
+            ReaderView(box: box, ui: ui, live: live, message: m, onBack: { ui.openId = nil })
+        } else {
+            ReaderEmpty()
+        }
     }
 }
