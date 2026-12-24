@@ -1,0 +1,717 @@
+{
+  "about": "The sample inbox from web/src/data.ts. Every name, address and amount is made up.",
+  "me": {
+    "name": "Asha Verma",
+    "email": "asha@vaultspecmail.com"
+  },
+  "contacts": [
+    "ananya@vaultspecmail.com",
+    "karthik.menon@gmail.com",
+    "priya.shah@outlook.com",
+    "papa@vaultspec.me",
+    "meera.nair@gmail.com",
+    "rohan@vaultspecmail.com"
+  ],
+  "rules": [
+    {
+      "id": "r-linear",
+      "kind": "domain",
+      "value": "linear.app",
+      "sectionId": "work",
+      "source": "default",
+      "enabled": true
+    },
+    {
+      "id": "r-figma",
+      "kind": "domain",
+      "value": "figma.com",
+      "sectionId": "work",
+      "source": "default",
+      "enabled": true
+    },
+    {
+      "id": "r-acme",
+      "kind": "domain",
+      "value": "acme.in",
+      "sectionId": "work",
+      "source": "default",
+      "enabled": true
+    },
+    {
+      "id": "r-github",
+      "kind": "domain",
+      "value": "github.com",
+      "sectionId": "updates",
+      "source": "default",
+      "enabled": true
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "unread": true,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": true,
+      "from": {
+        "name": "Ananya Rao",
+        "email": "ananya@vaultspecmail.com"
+      },
+      "subject": "Dinner on Saturday?",
+      "body": [
+        "Booked the place near Jubilee Hills for 8. Can you bring the board game from last time?",
+        "Meera is coming with her cousin, so we’re six. Let me know if that works."
+      ],
+      "minutesAgo": 38
+    },
+    {
+      "id": "m2",
+      "unread": true,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Razorpay",
+        "email": "no-reply@razorpay.com"
+      },
+      "subject": "Payment received: ₹299.00",
+      "body": [
+        "Thanks for your payment. Keep this email for your records."
+      ],
+      "receipt": [
+        [
+          "Merchant",
+          "VaultSpec"
+        ],
+        [
+          "Plan",
+          "Pass Business, monthly"
+        ],
+        [
+          "Method",
+          "UPI"
+        ],
+        [
+          "Payment ID",
+          "pay_Q8xR2mLk7Tz"
+        ],
+        [
+          "Total",
+          "₹299.00"
+        ]
+      ],
+      "minutesAgo": 55
+    },
+    {
+      "id": "m3",
+      "unread": true,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Ravi Iyer",
+        "email": "ravi@acme.in"
+      },
+      "subject": "Q1 roadmap review: slides attached",
+      "body": [
+        "Hi Asha, slides for Thursday’s review are attached. Page 14 has the hiring plan, I’d like your view on it before we share it wider.",
+        "Thanks, Ravi"
+      ],
+      "attachments": [
+        {
+          "name": "Q1-roadmap.pdf",
+          "size": "2.4 MB"
+        }
+      ],
+      "minutesAgo": 80
+    },
+    {
+      "id": "m4",
+      "unread": true,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Karthik Menon",
+        "email": "karthik.menon@gmail.com"
+      },
+      "subject": "Flat lease renewal",
+      "body": [
+        "The owner sent the new agreement, I’ve signed my part. Rent goes up by 5% from March.",
+        "Can you sign by Friday? The scan is attached."
+      ],
+      "attachments": [
+        {
+          "name": "lease-2027.pdf",
+          "size": "640 KB"
+        }
+      ],
+      "minutesAgo": 130
+    },
+    {
+      "id": "m5",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Amazon.in",
+        "email": "shipment-tracking@amazon.in"
+      },
+      "subject": "Your order has shipped",
+      "body": [
+        "Arriving Thursday by 9 pm.",
+        "Logitech MX Keys S, 1 item. Track your package in the Amazon app."
+      ],
+      "minutesAgo": 180
+    },
+    {
+      "id": "m6",
+      "unread": true,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Linear",
+        "email": "notifications@linear.app"
+      },
+      "subject": "3 issues assigned to you in Mail",
+      "body": [
+        "MAIL-112 Encrypt drafts before upload",
+        "MAIL-118 Move to section menu: keyboard support",
+        "MAIL-121 Show why a message is in a section"
+      ],
+      "minutesAgo": 240
+    },
+    {
+      "id": "m7",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "GitHub",
+        "email": "notifications@github.com"
+      },
+      "subject": "[VaultSpec/mail-web] CI passed on main",
+      "body": [
+        "All checks have passed: unit tests, typecheck, build."
+      ],
+      "minutesAgo": 300
+    },
+    {
+      "id": "m8",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Stratechery",
+        "email": "ben@stratechery.com"
+      },
+      "subject": "The end of the inbox as we know it",
+      "listUnsubscribe": true,
+      "body": [
+        "Email is the one open messaging network everybody still has. This week: why that matters more as everything else closes up."
+      ],
+      "minutesAgo": 420
+    },
+    {
+      "id": "m9",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "LinkedIn",
+        "email": "messages-noreply@linkedin.com"
+      },
+      "subject": "Rohan Gupta commented on your post",
+      "body": [
+        "“Congrats on the launch! Post-quantum by default is the right call.”"
+      ],
+      "minutesAgo": 540
+    },
+    {
+      "id": "m10",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Priya Shah",
+        "email": "priya.shah@outlook.com"
+      },
+      "subject": "Photos from Vizag",
+      "body": [
+        "Finally uploaded them, there are a lot of the beach and far too many of the food.",
+        "Link is in the album I shared with you."
+      ],
+      "minutesAgo": 1560
+    },
+    {
+      "id": "m11",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Swiggy",
+        "email": "noreply@swiggy.in"
+      },
+      "subject": "Your order from Paradise Biryani",
+      "body": [
+        "Delivered at 9:12 pm."
+      ],
+      "receipt": [
+        [
+          "Chicken biryani",
+          "₹389"
+        ],
+        [
+          "Delivery",
+          "₹42"
+        ],
+        [
+          "Taxes",
+          "₹55"
+        ],
+        [
+          "Total",
+          "₹486"
+        ]
+      ],
+      "minutesAgo": 1740
+    },
+    {
+      "id": "m12",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Google",
+        "email": "no-reply@accounts.google.com"
+      },
+      "subject": "Security alert: new sign-in on Mac",
+      "body": [
+        "Your Google Account was just signed in to from a new Mac. If this was you, you don’t need to do anything."
+      ],
+      "minutesAgo": 1920
+    },
+    {
+      "id": "m13",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Figma",
+        "email": "comments@figma.com"
+      },
+      "subject": "Meera left 4 comments on “Mail, inbox v3”",
+      "body": [
+        "“Can the section dot be a touch bigger in the list?” and 3 more comments."
+      ],
+      "minutesAgo": 1980
+    },
+    {
+      "id": "m14",
+      "unread": false,
+      "starred": true,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": true,
+      "from": {
+        "name": "Papa",
+        "email": "papa@vaultspec.me"
+      },
+      "subject": "Insurance papers",
+      "body": [
+        "Scanned copies attached. Keep them safe, the originals are in the cupboard."
+      ],
+      "attachments": [
+        {
+          "name": "policy-2027.pdf",
+          "size": "1.1 MB"
+        },
+        {
+          "name": "nominee-form.jpg",
+          "size": "820 KB"
+        }
+      ],
+      "minutesAgo": 2880
+    },
+    {
+      "id": "m15",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "IndiGo",
+        "email": "reservations@goindigo.in"
+      },
+      "subject": "Booking confirmed: HYD → GOI",
+      "body": [
+        "Have a pleasant journey."
+      ],
+      "receipt": [
+        [
+          "Flight",
+          "6E 573"
+        ],
+        [
+          "Date",
+          "14 Mar 2027, 06:10"
+        ],
+        [
+          "PNR",
+          "K7Q2LM"
+        ],
+        [
+          "Passengers",
+          "2"
+        ],
+        [
+          "Total",
+          "₹11,840"
+        ]
+      ],
+      "minutesAgo": 3060
+    },
+    {
+      "id": "m16",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "The Ken",
+        "email": "newsletter@the-ken.com"
+      },
+      "subject": "Why India’s UPI is going abroad",
+      "listUnsubscribe": true,
+      "body": [
+        "A long read on the payment rails that quietly took over, and where they go next."
+      ],
+      "minutesAgo": 3240
+    },
+    {
+      "id": "m17",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Meera Nair",
+        "email": "meera.nair@gmail.com"
+      },
+      "subject": "Re: Goa in March",
+      "body": [
+        "Flights are cheaper on the 14th. Should we book before the sale ends on Sunday?"
+      ],
+      "minutesAgo": 4320
+    },
+    {
+      "id": "m18",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "HDFC Bank",
+        "email": "alerts@hdfcbank.net"
+      },
+      "subject": "Your December statement is ready",
+      "body": [
+        "Your credit card statement for December is ready. Total due: ₹18,204 by 12 Jan."
+      ],
+      "minutesAgo": 4560
+    },
+    {
+      "id": "m19",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Product Hunt",
+        "email": "hello@digest.producthunt.com"
+      },
+      "subject": "Top products this week",
+      "listUnsubscribe": true,
+      "body": [
+        "Five launches worth your time this week."
+      ],
+      "minutesAgo": 5760
+    },
+    {
+      "id": "m20",
+      "unread": false,
+      "starred": false,
+      "folder": "inbox",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": true,
+      "from": {
+        "name": "Rohan Gupta",
+        "email": "rohan@vaultspecmail.com"
+      },
+      "subject": "Book recommendations",
+      "body": [
+        "You’ll like the one about the Indus script. I’ll bring it on Saturday."
+      ],
+      "minutesAgo": 8640
+    },
+    {
+      "id": "m21",
+      "unread": false,
+      "starred": false,
+      "folder": "spam",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Lucky Draw Team",
+        "email": "winner@prize-claims.top"
+      },
+      "subject": "You have won ₹25,00,000 — claim now",
+      "body": [
+        "Send your bank details to claim your prize today."
+      ],
+      "minutesAgo": 300
+    },
+    {
+      "id": "m22",
+      "unread": false,
+      "starred": false,
+      "folder": "spam",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Crypto Desk",
+        "email": "desk@fast-returns.biz"
+      },
+      "subject": "10x returns in 7 days guaranteed",
+      "body": [
+        "Limited seats."
+      ],
+      "minutesAgo": 1500
+    },
+    {
+      "id": "m23",
+      "unread": false,
+      "starred": false,
+      "folder": "sent",
+      "to": [
+        {
+          "name": "Ravi Iyer",
+          "email": "ravi@acme.in"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Asha Verma",
+        "email": "asha@vaultspecmail.com"
+      },
+      "subject": "Re: Hiring plan",
+      "body": [
+        "Looks good, one question on the Q2 numbers. Will call tomorrow."
+      ],
+      "minutesAgo": 1620
+    },
+    {
+      "id": "m24",
+      "unread": false,
+      "starred": false,
+      "folder": "sent",
+      "to": [
+        {
+          "name": "Ananya Rao",
+          "email": "ananya@vaultspecmail.com"
+        }
+      ],
+      "e2e": true,
+      "from": {
+        "name": "Asha Verma",
+        "email": "asha@vaultspecmail.com"
+      },
+      "subject": "Re: Birthday plan",
+      "body": [
+        "Sorted, the cake is ordered."
+      ],
+      "minutesAgo": 5760
+    },
+    {
+      "id": "m25",
+      "unread": false,
+      "starred": false,
+      "folder": "drafts",
+      "to": [
+        {
+          "name": "Karthik Menon",
+          "email": "karthik.menon@gmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Asha Verma",
+        "email": "asha@vaultspecmail.com"
+      },
+      "subject": "Re: Flat lease renewal",
+      "body": [
+        "Will sign tonight. Can we ask about the"
+      ],
+      "minutesAgo": 30
+    },
+    {
+      "id": "m26",
+      "unread": false,
+      "starred": false,
+      "folder": "archive",
+      "to": [
+        {
+          "name": "Asha Verma",
+          "email": "asha@vaultspecmail.com"
+        }
+      ],
+      "e2e": false,
+      "from": {
+        "name": "Zomato",
+        "email": "noreply@zomato.com"
+      },
+      "subject": "Your order from Chutneys",
+      "body": [
+        "Delivered."
+      ],
+      "minutesAgo": 12960
+    }
+  ]
+}

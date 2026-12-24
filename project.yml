@@ -1,0 +1,81 @@
+name: VaultSpecMail
+options:
+  bundleIdPrefix: com.vaultspec
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+packages:
+  # VaultSpec accounts (version 2): the Rust core and its Swift client, the same pin as Pass for iOS
+  VaultSpecAccount:
+    url: https://github.com/VaultSpec/vaultspec-account
+    exactVersion: 0.1.2
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: K5KR26N33M
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+targets:
+  VaultSpecMail:
+    type: application
+    platform: iOS
+    sources:
+      - path: VaultSpecMail
+    dependencies:
+      - package: VaultSpecAccount
+    info:
+      path: VaultSpecMail/Info.plist
+      properties:
+        CFBundleDisplayName: VaultSpec Mail
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.productivity
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vaultspec.mail
+        PRODUCT_NAME: VaultSpecMail
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+  VaultSpecMailTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: VaultSpecMailTests
+    dependencies:
+      - target: VaultSpecMail
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vaultspec.mail.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/VaultSpecMail.app/VaultSpecMail"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  VaultSpecMail:
+    build:
+      targets:
+        VaultSpecMail: all
+        VaultSpecMailTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - VaultSpecMailTests

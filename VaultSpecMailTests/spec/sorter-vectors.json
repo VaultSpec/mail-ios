@@ -1,0 +1,1767 @@
+{
+  "about": "On-device sorting vectors, made by web/scripts/vectors.ts from web/src/sorter.ts and the sample mail.",
+  "sections": [
+    {
+      "id": "primary",
+      "name": "Primary",
+      "color": "var(--text)",
+      "icon": "user",
+      "description": "People you know and mail that needs you.",
+      "builtin": true,
+      "hidden": false
+    },
+    {
+      "id": "work",
+      "name": "Work",
+      "color": "#4f7bff",
+      "icon": "briefcase",
+      "description": "Colleagues, clients and the tools you work in.",
+      "builtin": true,
+      "hidden": false
+    },
+    {
+      "id": "transactional",
+      "name": "Transactional",
+      "color": "#34d399",
+      "icon": "receipt",
+      "description": "Receipts, orders, payments, bookings and sign-in codes.",
+      "builtin": true,
+      "hidden": false
+    },
+    {
+      "id": "updates",
+      "name": "Updates",
+      "color": "#22d3ee",
+      "icon": "bell",
+      "description": "Notifications and alerts from services you use.",
+      "builtin": true,
+      "hidden": false
+    },
+    {
+      "id": "newsletters",
+      "name": "Newsletters",
+      "color": "#ffb020",
+      "icon": "newspaper",
+      "description": "Mailing lists and newsletters you subscribed to.",
+      "builtin": true,
+      "hidden": false
+    },
+    {
+      "id": "social",
+      "name": "Social",
+      "color": "#ff3d86",
+      "icon": "users",
+      "description": "Social networks and community sites.",
+      "builtin": true,
+      "hidden": false
+    }
+  ],
+  "contacts": [
+    "ananya@vaultspecmail.com",
+    "karthik.menon@gmail.com",
+    "priya.shah@outlook.com",
+    "papa@vaultspec.me",
+    "meera.nair@gmail.com",
+    "rohan@vaultspecmail.com"
+  ],
+  "ruleSets": {
+    "defaults": [
+      {
+        "id": "r-linear",
+        "kind": "domain",
+        "value": "linear.app",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-figma",
+        "kind": "domain",
+        "value": "figma.com",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-acme",
+        "kind": "domain",
+        "value": "acme.in",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-github",
+        "kind": "domain",
+        "value": "github.com",
+        "sectionId": "updates",
+        "source": "default",
+        "enabled": true
+      }
+    ],
+    "none": [],
+    "allOff": [
+      {
+        "id": "r-linear",
+        "kind": "domain",
+        "value": "linear.app",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": false
+      },
+      {
+        "id": "r-figma",
+        "kind": "domain",
+        "value": "figma.com",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": false
+      },
+      {
+        "id": "r-acme",
+        "kind": "domain",
+        "value": "acme.in",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": false
+      },
+      {
+        "id": "r-github",
+        "kind": "domain",
+        "value": "github.com",
+        "sectionId": "updates",
+        "source": "default",
+        "enabled": false
+      }
+    ],
+    "senderRule": [
+      {
+        "id": "x",
+        "kind": "sender",
+        "value": "no-reply@razorpay.com",
+        "sectionId": "work",
+        "source": "you",
+        "enabled": true
+      },
+      {
+        "id": "r-linear",
+        "kind": "domain",
+        "value": "linear.app",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-figma",
+        "kind": "domain",
+        "value": "figma.com",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-acme",
+        "kind": "domain",
+        "value": "acme.in",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-github",
+        "kind": "domain",
+        "value": "github.com",
+        "sectionId": "updates",
+        "source": "default",
+        "enabled": true
+      }
+    ],
+    "domainRule": [
+      {
+        "id": "a",
+        "kind": "domain",
+        "value": "acme.in",
+        "sectionId": "primary",
+        "source": "you",
+        "enabled": true
+      },
+      {
+        "id": "r-linear",
+        "kind": "domain",
+        "value": "linear.app",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-figma",
+        "kind": "domain",
+        "value": "figma.com",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-github",
+        "kind": "domain",
+        "value": "github.com",
+        "sectionId": "updates",
+        "source": "default",
+        "enabled": true
+      }
+    ],
+    "subjectRule": [
+      {
+        "id": "s",
+        "kind": "subject",
+        "value": "BOOKING",
+        "sectionId": "newsletters",
+        "source": "you",
+        "enabled": true
+      },
+      {
+        "id": "r-linear",
+        "kind": "domain",
+        "value": "linear.app",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-figma",
+        "kind": "domain",
+        "value": "figma.com",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-acme",
+        "kind": "domain",
+        "value": "acme.in",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-github",
+        "kind": "domain",
+        "value": "github.com",
+        "sectionId": "updates",
+        "source": "default",
+        "enabled": true
+      }
+    ],
+    "deletedSection": [
+      {
+        "id": "g",
+        "kind": "domain",
+        "value": "goindigo.in",
+        "sectionId": "travel",
+        "source": "you",
+        "enabled": true
+      }
+    ]
+  },
+  "mail": [
+    {
+      "id": "m1",
+      "from": {
+        "name": "Ananya Rao",
+        "email": "ananya@vaultspecmail.com"
+      },
+      "subject": "Dinner on Saturday?",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m2",
+      "from": {
+        "name": "Razorpay",
+        "email": "no-reply@razorpay.com"
+      },
+      "subject": "Payment received: ₹299.00",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m3",
+      "from": {
+        "name": "Ravi Iyer",
+        "email": "ravi@acme.in"
+      },
+      "subject": "Q1 roadmap review: slides attached",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m4",
+      "from": {
+        "name": "Karthik Menon",
+        "email": "karthik.menon@gmail.com"
+      },
+      "subject": "Flat lease renewal",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m5",
+      "from": {
+        "name": "Amazon.in",
+        "email": "shipment-tracking@amazon.in"
+      },
+      "subject": "Your order has shipped",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m6",
+      "from": {
+        "name": "Linear",
+        "email": "notifications@linear.app"
+      },
+      "subject": "3 issues assigned to you in Mail",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m7",
+      "from": {
+        "name": "GitHub",
+        "email": "notifications@github.com"
+      },
+      "subject": "[VaultSpec/mail-web] CI passed on main",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m8",
+      "from": {
+        "name": "Stratechery",
+        "email": "ben@stratechery.com"
+      },
+      "subject": "The end of the inbox as we know it",
+      "listUnsubscribe": true,
+      "sectionOverride": null
+    },
+    {
+      "id": "m9",
+      "from": {
+        "name": "LinkedIn",
+        "email": "messages-noreply@linkedin.com"
+      },
+      "subject": "Rohan Gupta commented on your post",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m10",
+      "from": {
+        "name": "Priya Shah",
+        "email": "priya.shah@outlook.com"
+      },
+      "subject": "Photos from Vizag",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m11",
+      "from": {
+        "name": "Swiggy",
+        "email": "noreply@swiggy.in"
+      },
+      "subject": "Your order from Paradise Biryani",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m12",
+      "from": {
+        "name": "Google",
+        "email": "no-reply@accounts.google.com"
+      },
+      "subject": "Security alert: new sign-in on Mac",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m13",
+      "from": {
+        "name": "Figma",
+        "email": "comments@figma.com"
+      },
+      "subject": "Meera left 4 comments on “Mail, inbox v3”",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m14",
+      "from": {
+        "name": "Papa",
+        "email": "papa@vaultspec.me"
+      },
+      "subject": "Insurance papers",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m15",
+      "from": {
+        "name": "IndiGo",
+        "email": "reservations@goindigo.in"
+      },
+      "subject": "Booking confirmed: HYD → GOI",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m16",
+      "from": {
+        "name": "The Ken",
+        "email": "newsletter@the-ken.com"
+      },
+      "subject": "Why India’s UPI is going abroad",
+      "listUnsubscribe": true,
+      "sectionOverride": null
+    },
+    {
+      "id": "m17",
+      "from": {
+        "name": "Meera Nair",
+        "email": "meera.nair@gmail.com"
+      },
+      "subject": "Re: Goa in March",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m18",
+      "from": {
+        "name": "HDFC Bank",
+        "email": "alerts@hdfcbank.net"
+      },
+      "subject": "Your December statement is ready",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m19",
+      "from": {
+        "name": "Product Hunt",
+        "email": "hello@digest.producthunt.com"
+      },
+      "subject": "Top products this week",
+      "listUnsubscribe": true,
+      "sectionOverride": null
+    },
+    {
+      "id": "m20",
+      "from": {
+        "name": "Rohan Gupta",
+        "email": "rohan@vaultspecmail.com"
+      },
+      "subject": "Book recommendations",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m21",
+      "from": {
+        "name": "Lucky Draw Team",
+        "email": "winner@prize-claims.top"
+      },
+      "subject": "You have won ₹25,00,000 — claim now",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m22",
+      "from": {
+        "name": "Crypto Desk",
+        "email": "desk@fast-returns.biz"
+      },
+      "subject": "10x returns in 7 days guaranteed",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m23",
+      "from": {
+        "name": "Asha Verma",
+        "email": "asha@vaultspecmail.com"
+      },
+      "subject": "Re: Hiring plan",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m24",
+      "from": {
+        "name": "Asha Verma",
+        "email": "asha@vaultspecmail.com"
+      },
+      "subject": "Re: Birthday plan",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m25",
+      "from": {
+        "name": "Asha Verma",
+        "email": "asha@vaultspecmail.com"
+      },
+      "subject": "Re: Flat lease renewal",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    },
+    {
+      "id": "m26",
+      "from": {
+        "name": "Zomato",
+        "email": "noreply@zomato.com"
+      },
+      "subject": "Your order from Chutneys",
+      "listUnsubscribe": false,
+      "sectionOverride": null
+    }
+  ],
+  "cases": [
+    {
+      "set": "defaults",
+      "message": "m1",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "defaults",
+      "message": "m2",
+      "sectionId": "transactional",
+      "reason": "it’s a receipt from a payment service"
+    },
+    {
+      "set": "defaults",
+      "message": "m3",
+      "sectionId": "work",
+      "reason": "of a built-in rule: mail from anyone at acme.in",
+      "ruleId": "r-acme"
+    },
+    {
+      "set": "defaults",
+      "message": "m4",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "defaults",
+      "message": "m5",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "defaults",
+      "message": "m6",
+      "sectionId": "work",
+      "reason": "of a built-in rule: mail from anyone at linear.app",
+      "ruleId": "r-linear"
+    },
+    {
+      "set": "defaults",
+      "message": "m7",
+      "sectionId": "updates",
+      "reason": "of a built-in rule: mail from anyone at github.com",
+      "ruleId": "r-github"
+    },
+    {
+      "set": "defaults",
+      "message": "m8",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "defaults",
+      "message": "m9",
+      "sectionId": "social",
+      "reason": "it’s from a social network"
+    },
+    {
+      "set": "defaults",
+      "message": "m10",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "defaults",
+      "message": "m11",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "defaults",
+      "message": "m12",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "defaults",
+      "message": "m13",
+      "sectionId": "work",
+      "reason": "of a built-in rule: mail from anyone at figma.com",
+      "ruleId": "r-figma"
+    },
+    {
+      "set": "defaults",
+      "message": "m14",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "defaults",
+      "message": "m15",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "defaults",
+      "message": "m16",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "defaults",
+      "message": "m17",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "defaults",
+      "message": "m18",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "defaults",
+      "message": "m19",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "defaults",
+      "message": "m20",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "defaults",
+      "message": "m21",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "defaults",
+      "message": "m22",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "defaults",
+      "message": "m23",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "defaults",
+      "message": "m24",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "defaults",
+      "message": "m25",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "defaults",
+      "message": "m26",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "defaults",
+      "message": "m1",
+      "override": "work",
+      "sectionId": "work",
+      "reason": "you moved this message here"
+    },
+    {
+      "set": "none",
+      "message": "m1",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "none",
+      "message": "m2",
+      "sectionId": "transactional",
+      "reason": "it’s a receipt from a payment service"
+    },
+    {
+      "set": "none",
+      "message": "m3",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "none",
+      "message": "m4",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "none",
+      "message": "m5",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "none",
+      "message": "m6",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "none",
+      "message": "m7",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "none",
+      "message": "m8",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "none",
+      "message": "m9",
+      "sectionId": "social",
+      "reason": "it’s from a social network"
+    },
+    {
+      "set": "none",
+      "message": "m10",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "none",
+      "message": "m11",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "none",
+      "message": "m12",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "none",
+      "message": "m13",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "none",
+      "message": "m14",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "none",
+      "message": "m15",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "none",
+      "message": "m16",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "none",
+      "message": "m17",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "none",
+      "message": "m18",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "none",
+      "message": "m19",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "none",
+      "message": "m20",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "none",
+      "message": "m21",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "none",
+      "message": "m22",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "none",
+      "message": "m23",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "none",
+      "message": "m24",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "none",
+      "message": "m25",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "none",
+      "message": "m26",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "none",
+      "message": "m1",
+      "override": "work",
+      "sectionId": "work",
+      "reason": "you moved this message here"
+    },
+    {
+      "set": "allOff",
+      "message": "m1",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "allOff",
+      "message": "m2",
+      "sectionId": "transactional",
+      "reason": "it’s a receipt from a payment service"
+    },
+    {
+      "set": "allOff",
+      "message": "m3",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "allOff",
+      "message": "m4",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "allOff",
+      "message": "m5",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "allOff",
+      "message": "m6",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "allOff",
+      "message": "m7",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "allOff",
+      "message": "m8",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "allOff",
+      "message": "m9",
+      "sectionId": "social",
+      "reason": "it’s from a social network"
+    },
+    {
+      "set": "allOff",
+      "message": "m10",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "allOff",
+      "message": "m11",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "allOff",
+      "message": "m12",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "allOff",
+      "message": "m13",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "allOff",
+      "message": "m14",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "allOff",
+      "message": "m15",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "allOff",
+      "message": "m16",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "allOff",
+      "message": "m17",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "allOff",
+      "message": "m18",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "allOff",
+      "message": "m19",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "allOff",
+      "message": "m20",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "allOff",
+      "message": "m21",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "allOff",
+      "message": "m22",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "allOff",
+      "message": "m23",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "allOff",
+      "message": "m24",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "allOff",
+      "message": "m25",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "allOff",
+      "message": "m26",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "allOff",
+      "message": "m1",
+      "override": "work",
+      "sectionId": "work",
+      "reason": "you moved this message here"
+    },
+    {
+      "set": "senderRule",
+      "message": "m1",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "senderRule",
+      "message": "m2",
+      "sectionId": "work",
+      "reason": "of a rule you made: mail from no-reply@razorpay.com",
+      "ruleId": "x"
+    },
+    {
+      "set": "senderRule",
+      "message": "m3",
+      "sectionId": "work",
+      "reason": "of a built-in rule: mail from anyone at acme.in",
+      "ruleId": "r-acme"
+    },
+    {
+      "set": "senderRule",
+      "message": "m4",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "senderRule",
+      "message": "m5",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "senderRule",
+      "message": "m6",
+      "sectionId": "work",
+      "reason": "of a built-in rule: mail from anyone at linear.app",
+      "ruleId": "r-linear"
+    },
+    {
+      "set": "senderRule",
+      "message": "m7",
+      "sectionId": "updates",
+      "reason": "of a built-in rule: mail from anyone at github.com",
+      "ruleId": "r-github"
+    },
+    {
+      "set": "senderRule",
+      "message": "m8",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "senderRule",
+      "message": "m9",
+      "sectionId": "social",
+      "reason": "it’s from a social network"
+    },
+    {
+      "set": "senderRule",
+      "message": "m10",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "senderRule",
+      "message": "m11",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "senderRule",
+      "message": "m12",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "senderRule",
+      "message": "m13",
+      "sectionId": "work",
+      "reason": "of a built-in rule: mail from anyone at figma.com",
+      "ruleId": "r-figma"
+    },
+    {
+      "set": "senderRule",
+      "message": "m14",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "senderRule",
+      "message": "m15",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "senderRule",
+      "message": "m16",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "senderRule",
+      "message": "m17",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "senderRule",
+      "message": "m18",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "senderRule",
+      "message": "m19",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "senderRule",
+      "message": "m20",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "senderRule",
+      "message": "m21",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "senderRule",
+      "message": "m22",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "senderRule",
+      "message": "m23",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "senderRule",
+      "message": "m24",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "senderRule",
+      "message": "m25",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "senderRule",
+      "message": "m26",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "senderRule",
+      "message": "m1",
+      "override": "work",
+      "sectionId": "work",
+      "reason": "you moved this message here"
+    },
+    {
+      "set": "domainRule",
+      "message": "m1",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "domainRule",
+      "message": "m2",
+      "sectionId": "transactional",
+      "reason": "it’s a receipt from a payment service"
+    },
+    {
+      "set": "domainRule",
+      "message": "m3",
+      "sectionId": "primary",
+      "reason": "of a rule you made: mail from anyone at acme.in",
+      "ruleId": "a"
+    },
+    {
+      "set": "domainRule",
+      "message": "m4",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "domainRule",
+      "message": "m5",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "domainRule",
+      "message": "m6",
+      "sectionId": "work",
+      "reason": "of a built-in rule: mail from anyone at linear.app",
+      "ruleId": "r-linear"
+    },
+    {
+      "set": "domainRule",
+      "message": "m7",
+      "sectionId": "updates",
+      "reason": "of a built-in rule: mail from anyone at github.com",
+      "ruleId": "r-github"
+    },
+    {
+      "set": "domainRule",
+      "message": "m8",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "domainRule",
+      "message": "m9",
+      "sectionId": "social",
+      "reason": "it’s from a social network"
+    },
+    {
+      "set": "domainRule",
+      "message": "m10",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "domainRule",
+      "message": "m11",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "domainRule",
+      "message": "m12",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "domainRule",
+      "message": "m13",
+      "sectionId": "work",
+      "reason": "of a built-in rule: mail from anyone at figma.com",
+      "ruleId": "r-figma"
+    },
+    {
+      "set": "domainRule",
+      "message": "m14",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "domainRule",
+      "message": "m15",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "domainRule",
+      "message": "m16",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "domainRule",
+      "message": "m17",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "domainRule",
+      "message": "m18",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "domainRule",
+      "message": "m19",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "domainRule",
+      "message": "m20",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "domainRule",
+      "message": "m21",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "domainRule",
+      "message": "m22",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "domainRule",
+      "message": "m23",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "domainRule",
+      "message": "m24",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "domainRule",
+      "message": "m25",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "domainRule",
+      "message": "m26",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "domainRule",
+      "message": "m1",
+      "override": "work",
+      "sectionId": "work",
+      "reason": "you moved this message here"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m1",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m2",
+      "sectionId": "transactional",
+      "reason": "it’s a receipt from a payment service"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m3",
+      "sectionId": "work",
+      "reason": "of a built-in rule: mail from anyone at acme.in",
+      "ruleId": "r-acme"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m4",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m5",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m6",
+      "sectionId": "work",
+      "reason": "of a built-in rule: mail from anyone at linear.app",
+      "ruleId": "r-linear"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m7",
+      "sectionId": "updates",
+      "reason": "of a built-in rule: mail from anyone at github.com",
+      "ruleId": "r-github"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m8",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m9",
+      "sectionId": "social",
+      "reason": "it’s from a social network"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m10",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m11",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m12",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m13",
+      "sectionId": "work",
+      "reason": "of a built-in rule: mail from anyone at figma.com",
+      "ruleId": "r-figma"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m14",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m15",
+      "sectionId": "newsletters",
+      "reason": "of a rule you made: Subject contains “BOOKING”",
+      "ruleId": "s"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m16",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m17",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m18",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m19",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m20",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m21",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m22",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m23",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m24",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m25",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m26",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "subjectRule",
+      "message": "m1",
+      "override": "work",
+      "sectionId": "work",
+      "reason": "you moved this message here"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m1",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m2",
+      "sectionId": "transactional",
+      "reason": "it’s a receipt from a payment service"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m3",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m4",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m5",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m6",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m7",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m8",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m9",
+      "sectionId": "social",
+      "reason": "it’s from a social network"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m10",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m11",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m12",
+      "sectionId": "updates",
+      "reason": "it’s an automatic notification"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m13",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m14",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m15",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m16",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m17",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m18",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m19",
+      "sectionId": "newsletters",
+      "reason": "it’s from a mailing list you can unsubscribe from"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m20",
+      "sectionId": "primary",
+      "reason": "the sender is in your contacts"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m21",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m22",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m23",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m24",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m25",
+      "sectionId": "primary",
+      "reason": "it’s from a person, not a service"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m26",
+      "sectionId": "transactional",
+      "reason": "it looks like an order, payment or booking"
+    },
+    {
+      "set": "deletedSection",
+      "message": "m1",
+      "override": "work",
+      "sectionId": "work",
+      "reason": "you moved this message here"
+    }
+  ],
+  "addRule": {
+    "before": [
+      {
+        "id": "r-linear",
+        "kind": "domain",
+        "value": "linear.app",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-figma",
+        "kind": "domain",
+        "value": "figma.com",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-acme",
+        "kind": "domain",
+        "value": "acme.in",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-github",
+        "kind": "domain",
+        "value": "github.com",
+        "sectionId": "updates",
+        "source": "default",
+        "enabled": true
+      }
+    ],
+    "add": {
+      "id": "a",
+      "kind": "domain",
+      "value": "acme.in",
+      "sectionId": "primary",
+      "source": "you",
+      "enabled": true
+    },
+    "after": [
+      {
+        "id": "a",
+        "kind": "domain",
+        "value": "acme.in",
+        "sectionId": "primary",
+        "source": "you",
+        "enabled": true
+      },
+      {
+        "id": "r-linear",
+        "kind": "domain",
+        "value": "linear.app",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-figma",
+        "kind": "domain",
+        "value": "figma.com",
+        "sectionId": "work",
+        "source": "default",
+        "enabled": true
+      },
+      {
+        "id": "r-github",
+        "kind": "domain",
+        "value": "github.com",
+        "sectionId": "updates",
+        "source": "default",
+        "enabled": true
+      }
+    ]
+  }
+}
