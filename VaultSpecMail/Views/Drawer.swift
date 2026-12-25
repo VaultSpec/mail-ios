@@ -21,7 +21,7 @@ struct DrawerContent: View {
                         Text("Sections").font(Fonts.labelMedium).foregroundStyle(p.muted).padding(.leading, Space.sm)
                             .accessibilityAddTraits(.isHeader)
                         Spacer()
-                        Button { ui.later("Editing sections") } label: {
+                        Button { ui.sortingTab = 1; go(.sorting) } label: {
                             Text("Edit").font(Fonts.labelMedium).foregroundStyle(p.accentText).frame(minWidth: 44, minHeight: 44)
                         }
                         .accessibilityLabel("Edit sections")
@@ -44,7 +44,7 @@ struct DrawerContent: View {
                     }
 
                     Spacer().frame(height: Space.lg)
-                    DrawerItem(label: "Sorting rules", selected: false, count: 0) { ui.later("Sorting rules") } lead: { icon(.sliders) }
+                    DrawerItem(label: "Sorting rules", selected: ui.place == .sorting, count: 0) { ui.sortingTab = 0; go(.sorting) } lead: { icon(.sliders) }
                     DrawerItem(label: "Settings", selected: ui.place == .settings, count: 0) { go(.settings) } lead: { icon(.gear) }
                         .tourTarget("settings")
                         .id("settings")

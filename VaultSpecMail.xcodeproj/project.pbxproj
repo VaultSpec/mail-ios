@@ -12,6 +12,7 @@
 		04B7EEF032F3CD3DBBCE3A2D /* MailStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E543F4189FA433B7B830B4E /* MailStore.swift */; };
 		0A2CE241EB8C80D0600C0018 /* CryptoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74E81FA789CE8E60667512D1 /* CryptoTests.swift */; };
 		0CD9CBC88ACC29A0273E7B45 /* Tour.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4372177E748ADB55B72A4090 /* Tour.swift */; };
+		12CB8F87FA2D48E5724E4B09 /* SortingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13146ED023CC7A20764F15EF /* SortingView.swift */; };
 		17A188467B44E21C8BEEF51C /* xwing-vectors.json in Resources */ = {isa = PBXBuildFile; fileRef = AF61C3771F582E552DCB38E5 /* xwing-vectors.json */; };
 		1ABD22DCDB88ED5147F0A631 /* MessageList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 065A298DF1625487819FEA88 /* MessageList.swift */; };
 		27640C01149AC41699FC1887 /* PublicSans-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2FEDD9626B9A2799F4578A88 /* PublicSans-Variable.ttf */; };
@@ -70,6 +71,7 @@
 		0731A6B1FDFF52446C2F68A2 /* VaultSpecMailTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VaultSpecMailTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0B5F86E609911230F2253F3E /* MailApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailApp.swift; sourceTree = "<group>"; };
 		0D013985FA026A0B7EE12119 /* VaultSpecMailApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultSpecMailApp.swift; sourceTree = "<group>"; };
+		13146ED023CC7A20764F15EF /* SortingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortingView.swift; sourceTree = "<group>"; };
 		1330B599FE316AB731073BD6 /* Mailbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mailbox.swift; sourceTree = "<group>"; };
 		14EC59255DE5C205915C3B08 /* JSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSON.swift; sourceTree = "<group>"; };
 		1AF541A7EDEFC76EB9D5B686 /* mime-vector.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "mime-vector.json"; sourceTree = "<group>"; };
@@ -158,6 +160,7 @@
 				065A298DF1625487819FEA88 /* MessageList.swift */,
 				7CA495EDCC22F51E32EAAF8F /* Reader.swift */,
 				F55FA2365B3AE493567465E9 /* SettingsView.swift */,
+				13146ED023CC7A20764F15EF /* SortingView.swift */,
 				4372177E748ADB55B72A4090 /* Tour.swift */,
 			);
 			path = Views;
@@ -410,6 +413,7 @@
 				40008F885235B173479C1389 /* SecurityTint.swift in Sources */,
 				0146D94B99432C318D803073 /* SettingsView.swift in Sources */,
 				CAC0D633D1FE2F33F8326D4D /* Sorter.swift in Sources */,
+				12CB8F87FA2D48E5724E4B09 /* SortingView.swift in Sources */,
 				5B851948C345F73F86A1F0DF /* Theme.swift in Sources */,
 				0CD9CBC88ACC29A0273E7B45 /* Tour.swift in Sources */,
 				FE59CCE5876251F9AF82E931 /* Typography.swift in Sources */,

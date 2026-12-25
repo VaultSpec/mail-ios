@@ -549,6 +549,7 @@ struct InputField: View {
     var content: UITextContentType? = nil
     var keyboard: UIKeyboardType = .default
     var monospaced = false
+    var capitalization: TextInputAutocapitalization = .never
     @State private var shown = false
     @Environment(\.palette) private var p
 
@@ -565,7 +566,7 @@ struct InputField: View {
             .foregroundStyle(p.text)
             .textContentType(content)
             .keyboardType(keyboard)
-            .textInputAutocapitalization(.never)
+            .textInputAutocapitalization(capitalization)
             .autocorrectionDisabled()
             .accessibilityLabel(label)
             .padding(.vertical, 14)

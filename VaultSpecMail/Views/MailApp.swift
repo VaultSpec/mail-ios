@@ -13,6 +13,8 @@ struct Toast: Equatable {
 @Observable
 final class MailUI {
     var place: Place = .section("primary")
+    /// Sorting's tab: 0 rules, 1 sections.
+    var sortingTab = 0
     var openId: String?
     var drawerOpen = false
     var touring = false
@@ -84,7 +86,7 @@ struct MailApp: View {
                 case .wide: wide
                 }
                 if layout != .wide { drawerOverlay }
-                ToastHost(ui: ui, lifted: layout != .wide && ui.openId == nil && ui.place != .settings)
+                ToastHost(ui: ui, lifted: layout != .wide && ui.openId == nil && !ui.place.isPage)
                 if ui.touring {
                     TourOverlay(steps: steps(layout), targets: targets) {
                         ui.touring = false
@@ -172,14 +174,14 @@ struct MailApp: View {
     private var split: some View {
         HStack(spacing: 0) {
             Group {
-                if ui.place == .settings {
-                    SettingsView(ui: ui, live: live, menu: { openDrawer() }, onTour: replayTour)
+                if ui.place.isPage {
+                    page(menu: { openDrawer() })
                 } else {
                     MessageList(box: box, ui: ui, live: live, onMenu: { openDrawer() }, showCompose: true)
                 }
             }
-            .frame(width: ui.place == .settings ? nil : 360)
-            if ui.place != .settings {
+            .frame(width: ui.place.isPage ? nil : 360)
+            if !ui.place.isPage {
                 Hairline(vertical: true).ignoresSafeArea()
                 readerPane
             }
@@ -192,8 +194,8 @@ struct MailApp: View {
                 .frame(width: 288)
                 .background(p.side.ignoresSafeArea())
             Hairline(vertical: true).ignoresSafeArea()
-            if ui.place == .settings {
-                SettingsView(ui: ui, live: live, menu: nil, onTour: replayTour)
+            if ui.place.isPage {
+                page(menu: nil)
             } else {
                 MessageList(box: box, ui: ui, live: live, onMenu: nil, showCompose: false).frame(width: 380)
                 Hairline(vertical: true).ignoresSafeArea()
@@ -213,9 +215,18 @@ struct MailApp: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
+    /// Settings or Sorting, in place of the list and reader.
+    @ViewBuilder private func page(menu: (() -> Void)?) -> some View {
+        if ui.place == .sorting {
+            SortingView(box: box, ui: ui, menu: menu)
+        } else {
+            SettingsView(ui: ui, live: live, menu: menu, onTour: replayTour)
+        }
+    }
+
     @ViewBuilder private var listOrSettings: some View {
-        if ui.place == .settings {
-            SettingsView(ui: ui, live: live, menu: { openDrawer() }, onTour: replayTour)
+        if ui.place.isPage {
+            page(menu: { openDrawer() })
         } else {
             MessageList(box: box, ui: ui, live: live, onMenu: { openDrawer() }, showCompose: true)
         }
@@ -244,7 +255,11 @@ struct MailApp: View {
         .animation(reduced ? .easeInOut(duration: 0.15) : .spring(duration: 0.3, bounce: 0), value: ui.drawerOpen)
     }
 
-    private func openDrawer() { ui.drawerOpen = true }
+    private func openDrawer() {
+        // A field left focused on the page behind (Sorting's forms) would keep the keyboard over the drawer
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        ui.drawerOpen = true
+    }
     private func closeDrawer() { ui.drawerOpen = false }
 
     private func replayTour() {

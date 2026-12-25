@@ -25,7 +25,7 @@ struct MessageList: View {
         case .section: section?.name ?? ""
         case .folder(let f): f.label
         case .starred: "Starred"
-        case .settings: ""
+        case .settings, .sorting: ""
         }
     }
 

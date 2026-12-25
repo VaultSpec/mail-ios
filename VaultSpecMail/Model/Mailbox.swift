@@ -7,6 +7,11 @@ enum Place: Hashable, Sendable {
     case folder(Folder)
     case starred
     case settings
+    /// Your sorting rules and sections.
+    case sorting
+
+    /// A full-width page in place of the list and reader.
+    var isPage: Bool { self == .settings || self == .sorting }
 }
 
 /// The mailbox the screens show. The sample inbox is held in memory: moves, rules and stars last until the app
@@ -58,7 +63,7 @@ final class Mailbox {
         case .section(let id): messages.filter { $0.folder == .inbox && placement($0).sectionId == id }
         case .folder(let f): messages.filter { $0.folder == f }
         case .starred: messages.filter { $0.starred && $0.folder != .trash }
-        case .settings: []
+        case .settings, .sorting: []
         }
     }
 
@@ -134,8 +139,53 @@ final class Mailbox {
                 }
             }
         }
-        rules = Sorter.addRule(rules, rule)
-        onSettings?()
+        setRules(Sorter.addRule(rules, rule))
+    }
+
+    // Sections and rules: the same edits as the web's store, saved to the account's shared settings
+
+    private func setRules(_ list: [Rule]) { rules = list; onSettings?() }
+    private func setSections(_ list: [MailSection]) { sections = list; onSettings?() }
+
+    private static func swapped<T>(_ list: [T], _ i: Int, by: Int) -> [T] {
+        let j = i + by
+        guard list.indices.contains(i), list.indices.contains(j) else { return list }
+        var l = list
+        l.swapAt(i, j)
+        return l
+    }
+
+    func updateRule(_ id: String, _ change: (inout Rule) -> Void) {
+        setRules(rules.map { r in var r = r; if r.id == id { change(&r) }; return r })
+    }
+
+    func deleteRule(_ id: String) { setRules(rules.filter { $0.id != id }) }
+
+    /// Moves a rule within its own group (yours, or built in).
+    func reorderRule(_ id: String, by: Int) {
+        guard let i = rules.firstIndex(where: { $0.id == id }) else { return }
+        let group = rules.indices.filter { rules[$0].source == rules[i].source }
+        guard let at = group.firstIndex(of: i), group.indices.contains(at + by) else { return }
+        setRules(Self.swapped(rules, i, by: group[at + by] - i))
+    }
+
+    func addSection(_ section: MailSection) { setSections(sections + [section]) }
+
+    func updateSection(_ id: String, _ change: (inout MailSection) -> Void) {
+        setSections(sections.map { s in var s = s; if s.id == id { change(&s) }; return s })
+    }
+
+    func reorderSection(_ id: String, by: Int) {
+        guard let i = sections.firstIndex(where: { $0.id == id }) else { return }
+        setSections(Self.swapped(sections, i, by: by))
+    }
+
+    /// Only sections you made. Its mail goes back through the rules, and rules that pointed at it go.
+    func deleteSection(_ id: String) {
+        guard let s = section(id), !s.builtin else { return }
+        for m in messages where m.sectionOverride == id { update(m.id) { $0.sectionOverride = nil } }
+        rules.removeAll { $0.sectionId == id }
+        setSections(sections.filter { $0.id != id })
     }
 
     /// How many inbox messages each section holds now.

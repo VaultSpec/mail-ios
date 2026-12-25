@@ -95,3 +95,62 @@ struct MailboxTests {
         #expect(p.ink(custom) == Color(hex: 0x123456))
     }
 }
+
+/// Sorting's edits, as the web's store makes them: each one is handed to `onSettings` to be sealed and saved.
+@MainActor
+struct SortingEditTests {
+    private func box() -> (Mailbox, () -> Int) {
+        let b = Mailbox(me: Person(name: "Me", email: "me@vaultspecmail.com"))
+        var saves = 0
+        b.onSettings = { saves += 1 }
+        b.messages = [Message(id: "m1", from: Person(name: "Sky", email: "hello@skyways.example"), subject: "Your trip", date: .now)]
+        return (b, { saves })
+    }
+
+    @Test func aSectionAndARuleSortTheNextMessage() {
+        let (b, saves) = box()
+        b.addSection(MailSection(id: "travel", name: "Travel", color: "#22d3ee", icon: "plane", description: "", builtin: false, hidden: false))
+        b.addRule(Rule(id: "r1", kind: "domain", value: "skyways.example", sectionId: "travel", source: "you", enabled: true))
+        #expect(b.placement(b.messages[0]).sectionId == "travel")
+        #expect(saves() == 2)
+        b.updateRule("r1") { $0.enabled = false }
+        #expect(b.placement(b.messages[0]).sectionId != "travel")
+    }
+
+    @Test func deletingASectionDropsItsRulesAndHandMoves() {
+        let (b, _) = box()
+        b.addSection(MailSection(id: "travel", name: "Travel", color: "#22d3ee", icon: "plane", description: "", builtin: false, hidden: false))
+        b.addRule(Rule(id: "r1", kind: "sender", value: "a@b.example", sectionId: "travel", source: "you", enabled: true))
+        b.move(b.messages[0], to: "travel", always: false)
+        b.deleteSection("travel")
+        #expect(b.section("travel") == nil)
+        #expect(b.rules.isEmpty)
+        #expect(b.messages[0].sectionOverride == nil)
+        b.deleteSection("primary")
+        #expect(b.section("primary") != nil)
+    }
+
+    @Test func rulesMoveOnlyWithinTheirGroup() {
+        let (b, _) = box()
+        b.rules = [
+            Rule(id: "y1", kind: "sender", value: "a@x.example", sectionId: "work", source: "you", enabled: true),
+            Rule(id: "y2", kind: "sender", value: "b@x.example", sectionId: "work", source: "you", enabled: true),
+            Rule(id: "d1", kind: "domain", value: "x.example", sectionId: "updates", source: "default", enabled: true),
+        ]
+        b.reorderRule("y2", by: -1)
+        #expect(b.rules.map(\.id) == ["y2", "y1", "d1"])
+        b.reorderRule("y1", by: 1)
+        #expect(b.rules.map(\.id) == ["y2", "y1", "d1"])
+        b.reorderRule("d1", by: -1)
+        #expect(b.rules.map(\.id) == ["y2", "y1", "d1"])
+    }
+
+    @Test func sectionsReorderAndHide() {
+        let (b, _) = box()
+        let second = b.sections[1].id
+        b.reorderSection(second, by: -1)
+        #expect(b.sections[0].id == second)
+        b.updateSection("work") { $0.hidden = true }
+        #expect(!b.visibleSections.contains { $0.id == "work" })
+    }
+}
