@@ -45,6 +45,8 @@ final class MailSession {
     private(set) var offline = false
 
     private(set) var api: MailApi!
+    /// Cloud's account routes the library doesn't wrap (addresses, recovery email), with the same session.
+    private var cloud: MailApi!
 
     private init(session: AccountSession, account: StoredAccount, mailKey: Data, accounts: AccountClient, device: Device, mailBase: URL) {
         self.session = session
@@ -55,6 +57,7 @@ final class MailSession {
         store = device.mailStore(account.id)
         snap = store.load()
         api = MailApi(baseURL: mailBase, session: { [unowned self] in self.session }, renew: { [unowned self] old in try await self.renew(old) })
+        cloud = MailApi(baseURL: AccountModel.cloudBase, session: { [unowned self] in self.session }, renew: { [unowned self] old in try await self.renew(old) })
     }
 
     /// Active addresses, the main one first.
@@ -112,6 +115,12 @@ final class MailSession {
             keys[id] = AddressKey(id: id, address: address, keys: priv, active: true)
         }
     }
+
+    /// Every address key's X-Wing seed (old ones too, for mail already on its way): what the notification grant holds.
+    var notifySeeds: [String: Data] { keys.mapValues(\.keys.xwing) }
+
+    /// The last message pulled, for where a background check starts.
+    var cursor: Int { snap.cursor }
 
     /// Who keys are active for, once `start` or `resume` finished.
     var keyedAddresses: Set<String> { Set(keys.values.filter(\.active).map(\.address)) }
@@ -193,6 +202,7 @@ final class MailSession {
     /// Signs this device out: the session ends at Cloud, and the keys and everything stored here are erased.
     func signOut() async {
         await accounts.signOut(session)
+        NotifySettings.erase(account.id)
         forget()
         device.eraseAll()
     }
@@ -359,6 +369,92 @@ final class MailSession {
         try await api.json("DELETE", "/v1/messages/\(id)")
         drop(id)
         store.save(snap)
+    }
+
+    // MARK: The account, shared with Pass and Drive: the same calls as Android's MailSession
+
+    struct AccountInfo: Equatable {
+        var username: String?
+        var addresses: [StoredAddress]
+        var recoveryEmail: (address: String, verified: Bool)?
+        var twoFactor: Bool
+
+        static func == (a: AccountInfo, b: AccountInfo) -> Bool {
+            a.username == b.username && a.addresses == b.addresses && a.twoFactor == b.twoFactor
+                && a.recoveryEmail?.address == b.recoveryEmail?.address && a.recoveryEmail?.verified == b.recoveryEmail?.verified
+        }
+    }
+
+    /// A call through the account library, renewed once if the session expired (a wrong password is not that).
+    private func withSession<T>(_ block: (AccountSession) async throws -> T) async throws -> T {
+        do { return try await block(session) } catch AccountClientError.server(let status, let code, _) where status == 401 && code != "login_failed" {
+            return try await block(try await renew(session))
+        }
+    }
+
+    func accountNow() async throws -> AccountInfo {
+        let a = try await withSession { try await accounts.account(session: $0) }
+        _ = await setAddresses(Self.stored(a).addresses)
+        return AccountInfo(username: a.username, addresses: account.addresses, recoveryEmail: a.recoveryEmail, twoFactor: a.twoFactorOn)
+    }
+
+    func checkName(_ name: String) async throws -> NameStatus { try await accounts.checkName(name) }
+
+    private static func addresses(_ res: JSON) -> [StoredAddress] {
+        (res["addresses"]?.array ?? []).compactMap { o in
+            guard let id = o["id"]?.string, let address = o["address"]?.string else { return nil }
+            return StoredAddress(id: id, address: address.lowercased(), active: o["active"]?.bool ?? false, main: o["main"]?.bool ?? false)
+        }
+    }
+
+    /// Adds an alias, or turns one back on; its keys are made here right away.
+    func addAddress(name: String, domain: String) async throws -> [StoredAddress] {
+        await setAddresses(Self.addresses(try await cloud.json("POST", "/v2/addresses", .object(["name": .string(name), "domain": .string(domain)]))))
+    }
+
+    func setMainAddress(_ id: String) async throws -> [StoredAddress] {
+        await setAddresses(Self.addresses(try await cloud.json("POST", "/v2/addresses/\(id)/main")))
+    }
+
+    /// Off at Cloud, then the Mail server stops taking mail for it. Its old keys stay, so mail already here still opens.
+    func turnOffAddress(_ id: String) async throws -> [StoredAddress] {
+        await setAddresses(Self.addresses(try await cloud.json("DELETE", "/v2/addresses/\(id)")))
+    }
+
+    private func setAddresses(_ list: [StoredAddress]) async -> [StoredAddress] {
+        account.addresses = list
+        persist()
+        // A new alias the Mail server doesn't know yet gets its keys now (or the next time the account is read)
+        try? await ensureAddressKeys()
+        await retireOffAddresses()
+        return list
+    }
+
+    /// Addresses off at Cloud whose keys still take mail (a turn-off that didn't reach the Mail server): stop them.
+    private func retireOffAddresses() async {
+        let off = Set(account.addresses.filter { !$0.active }.map(\.address))
+        for address in Set(keys.values.filter { $0.active && off.contains($0.address) }.map(\.address)) {
+            let q = address.addingPercentEncoding(withAllowedCharacters: .alphanumerics.union(CharacterSet(charactersIn: "-._~"))) ?? address
+            guard (try? await api.json("POST", "/v1/addresses/\(q)/off")) != nil else { continue }   // tried again next time
+            for (id, k) in keys where k.address == address { keys[id]?.active = false }
+        }
+    }
+
+    /// New password; mail and keys stay. Every other device is signed out; this device gets a new session.
+    func changePassword(current: String, new: String) async throws {
+        let full = try await withSession { try await accounts.account(session: $0) }
+        session = try await accounts.changePassword(session: session, account: full, current: current, new: new)
+        persist()
+    }
+
+    func setRecoveryEmail(password: String, email: String) async throws {
+        let token = try await withSession { try await accounts.reauth(session: $0, password: password) }
+        try await cloud.json("POST", "/v2/recovery-email", .object(["reauthToken": .string(token), "email": .string(email)]))
+    }
+
+    func verifyRecoveryEmail(_ code: String) async throws -> AccountInfo {
+        try await cloud.json("POST", "/v2/recovery-email/verify", .object(["code": .string(code)]))
+        return try await accountNow()
     }
 
     // MARK: Writing: drafts and sending, the same steps as the web's live/session.ts and Android's MailSession

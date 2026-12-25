@@ -149,6 +149,7 @@ nonisolated final class Device: Sendable {
     /// Signing out removes everything this device stored for the account.
     func eraseAll() {
         try? FileManager.default.removeItem(at: root)
+        NotifyGrant.delete()
         delete("refresh-token")
         disableBiometrics()
         biometricsDeclined = false

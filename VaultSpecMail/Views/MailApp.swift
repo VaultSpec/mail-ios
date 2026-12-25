@@ -15,6 +15,8 @@ final class MailUI {
     var place: Place = .section("primary")
     /// Sorting's tab: 0 rules, 1 sections.
     var sortingTab = 0
+    /// Settings' tab: account, addresses, domains, appearance, notifications, security.
+    var settingsTab = 0
     var openId: String?
     var drawerOpen = false
     var touring = false
@@ -166,6 +168,22 @@ struct MailApp: View {
             }
         }
         .onChange(of: ui.openId, initial: true) { _, id in live?.openBody(id) }
+        // A notification tapped: open its message once it's in the mailbox (a sync brings it if it isn't yet)
+        .task(id: NotificationRoute.shared.open) {
+            guard let id = NotificationRoute.shared.open, let live else { return }
+            for _ in 0..<10 {
+                if let m = box.message(id) {
+                    NotificationRoute.shared.open = nil
+                    ui.place = m.folder == .inbox ? .section(box.placement(m).sectionId) : .folder(m.folder)
+                    ui.openId = id
+                    if m.unread { box.update(id) { $0.unread = false } }
+                    return
+                }
+                await live.sync()
+                try? await Task.sleep(for: .seconds(1))
+            }
+            NotificationRoute.shared.open = nil
+        }
         .onChange(of: live?.problem) { _, said in
             guard let said else { return }
             ui.say(said)
@@ -262,7 +280,7 @@ struct MailApp: View {
         if ui.place == .sorting {
             SortingView(box: box, ui: ui, menu: menu)
         } else {
-            SettingsView(ui: ui, live: live, menu: menu, onTour: replayTour)
+            SettingsView(ui: ui, box: box, live: live, menu: menu, onTour: replayTour)
         }
     }
 

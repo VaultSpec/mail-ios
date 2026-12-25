@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct VaultSpecMailApp: App {
+    @UIApplicationDelegateAdaptor(MailAppDelegate.self) private var delegate
     @State private var model: AccountModel
     @AppStorage(Appearance.key) private var appearance = Appearance.system.rawValue
 

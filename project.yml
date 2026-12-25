@@ -24,8 +24,20 @@ targets:
     platform: iOS
     sources:
       - path: VaultSpecMail
+        excludes:
+          - "*.entitlements"
     dependencies:
       - package: VaultSpecAccount
+      - target: VaultSpecMailNotify
+        embed: true
+    entitlements:
+      path: VaultSpecMail/VaultSpecMail.entitlements
+      properties:
+        aps-environment: development
+        # The app's own items stay in its default group (listed first); the notification grant is shared with the extension
+        keychain-access-groups:
+          - "$(AppIdentifierPrefix)com.vaultspec.mail"
+          - "$(AppIdentifierPrefix)com.vaultspec.mail.shared"
     info:
       path: VaultSpecMail/Info.plist
       properties:
@@ -38,6 +50,12 @@ targets:
         # Only for a local Cloud and Mail stack in development (http://127.0.0.1); everything else needs HTTPS
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
+        # New mail: pushes, and iOS waking Mail now and then when a push is late (BackgroundCheck)
+        UIBackgroundModes:
+          - remote-notification
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.vaultspec.mail.check
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:
@@ -58,6 +76,78 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
+  # Opens a new-mail push on the phone with the notification grant (who it's from, the subject, its section)
+  VaultSpecMailNotify:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: VaultSpecMailNotify
+        excludes:
+          - "*.entitlements"
+      - VaultSpecMail/Notify
+      - VaultSpecMail/Crypto/VSP.swift
+      - VaultSpecMail/Crypto/VSM.swift
+      - VaultSpecMail/Model/JSON.swift
+      - VaultSpecMail/Model/Sorter.swift
+    entitlements:
+      path: VaultSpecMailNotify/VaultSpecMailNotify.entitlements
+      properties:
+        keychain-access-groups:
+          - "$(AppIdentifierPrefix)com.vaultspec.mail.shared"
+    info:
+      path: VaultSpecMailNotify/Info.plist
+      properties:
+        CFBundleDisplayName: VaultSpec Mail
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).NotificationService"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vaultspec.mail.notify
+        PRODUCT_NAME: VaultSpecMailNotify
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+  # Opens a new-mail push on the phone with the notification grant (who it's from, the subject, its section)
+  VaultSpecMailNotify:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: VaultSpecMailNotify
+        excludes:
+          - "*.entitlements"
+      - VaultSpecMail/Notify
+      - VaultSpecMail/Crypto/VSP.swift
+      - VaultSpecMail/Crypto/VSM.swift
+      - VaultSpecMail/Model/JSON.swift
+      - VaultSpecMail/Model/Sorter.swift
+    entitlements:
+      path: VaultSpecMailNotify/VaultSpecMailNotify.entitlements
+      properties:
+        keychain-access-groups:
+          - "$(AppIdentifierPrefix)com.vaultspec.mail.shared"
+    info:
+      path: VaultSpecMailNotify/Info.plist
+      properties:
+        CFBundleDisplayName: VaultSpec Mail
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).NotificationService"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vaultspec.mail.notify
+        PRODUCT_NAME: VaultSpecMailNotify
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
   VaultSpecMailTests:
     type: bundle.unit-test
     platform: iOS

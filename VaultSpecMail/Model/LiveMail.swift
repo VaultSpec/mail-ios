@@ -1,5 +1,8 @@
+import BackgroundTasks
 import Foundation
 import Observation
+import UIKit
+import UserNotifications
 
 /// A signed-in mailbox kept in step with the server: the copy on the device first (it opens offline), then new mail
 /// and changes from other devices every 15 seconds while Mail is on screen. Changes made here are sealed by the
@@ -22,8 +25,12 @@ final class LiveMail {
     @ObservationIgnored private var opening: Set<String> = []
     @ObservationIgnored private var syncing = false
 
+    /// New-mail notifications on this device.
+    let notify: NotifySettings
+
     init(_ session: MailSession) {
         self.session = session
+        notify = NotifySettings(accountId: session.account.id)
         biometricsOn = session.device.biometricsEnabled
         box = Mailbox(me: Person(name: session.name, email: session.addresses.first ?? ""))
         box.mine = session.addresses
@@ -35,7 +42,51 @@ final class LiveMail {
             guard let self else { return }
             let settings = box.settings
             save { try await $0.saveSettings(settings) }
+            refreshGrant()
         }
+        BackgroundCheck.live = session
+        refreshGrant()
+    }
+
+    // MARK: Notifications
+
+    /// Turning on asks iOS first; the grant (see NotifyGrant) exists only while they're on.
+    func setNotifications(_ on: Bool) async {
+        guard on else {
+            notify.set(on: false)
+            NotifyGrant.delete()
+            BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: BackgroundCheck.id)
+            return
+        }
+        let granted = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+        notify.deniedBySystem = !granted
+        guard granted else {
+            problem = "Notifications are off for VaultSpec Mail in iOS Settings."
+            return
+        }
+        notify.set(on: true)
+        NotifySettings.setCursor(session.account.id, session.cursor)
+        refreshGrant()
+        UIApplication.shared.registerForRemoteNotifications()
+        BackgroundCheck.schedule()
+    }
+
+    func setNotify(_ section: String, alerts: Bool) {
+        notify.set(section, alerts: alerts)
+        refreshGrant()
+    }
+
+    /// What the extension may use, rewritten whenever keys, sections, rules or choices change.
+    func refreshGrant() {
+        guard notify.on else { return }
+        NotifyGrant(accountId: session.account.id, keys: session.notifySeeds, sections: box.sections, rules: box.rules,
+                    notify: Array(notify.sections).sorted()).save()
+    }
+
+    /// Whether iOS still allows notifications (they can be turned off in iOS Settings at any time).
+    func checkSystemPermission() async {
+        let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+        notify.deniedBySystem = status == .denied
     }
 
     private func save(_ block: @escaping (MailSession) async throws -> Void) {
@@ -64,6 +115,8 @@ final class LiveMail {
             for m in box.messages where m.remote && session.unsaved(m) { try await session.saveState(m) }
             let c = try await session.pull()
             if !c.upserts.isEmpty || !c.deletes.isEmpty { box.synced(c.upserts, deletes: c.deletes) }
+            // Seen here, so a background check won't notify it again
+            NotifySettings.setCursor(session.account.id, session.cursor)
             status = .ok
             let waiting = notDownloaded
             notDownloaded = []
