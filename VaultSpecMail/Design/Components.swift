@@ -167,13 +167,16 @@ struct SectionMark: View {
 /// A one-line search box.
 struct SearchField: View {
     @Environment(\.palette) private var p
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Binding var text: String
     let placeholder: String
+    /// "Search Primary" doesn't fit at the biggest text sizes; the field still says where it searches to VoiceOver.
+    private var prompt: String { typeSize.isAccessibilitySize ? "Search" : placeholder }
 
     var body: some View {
         HStack(spacing: Space.md) {
             PhIcon(.search, size: 18, color: p.muted)
-            TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(p.faint))
+            TextField("", text: $text, prompt: Text(prompt).foregroundStyle(p.faint))
                 .font(Fonts.bodyMedium)
                 .foregroundStyle(p.text)
                 .textInputAutocapitalization(.never)

@@ -194,7 +194,7 @@ private struct AddRule: View {
 
     private func putIn(_ target: String) -> some View {
         HStack(spacing: Space.sm) {
-            Text("Put it in").font(Fonts.bodySmall).foregroundStyle(p.muted)
+            Text("Put it in").font(Fonts.bodySmall).foregroundStyle(p.muted).fixedSize()
             SectionPicker(box: box, value: target, label: "Put it in") { sectionId = $0 }
         }
     }

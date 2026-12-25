@@ -265,7 +265,7 @@ struct RecoveryKeyView: View {
                 .font(Fonts.bodyMedium).foregroundStyle(p.muted)
             // Four groups to a line, so a line never breaks inside a group
             Text(Self.lines(recoveryKey))
-                .font(.system(size: 17, design: .monospaced))
+                .font(Font.mono(17))
                 .lineSpacing(8)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(p.text)
@@ -562,7 +562,7 @@ struct InputField: View {
                     TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(p.faint))
                 }
             }
-            .font(monospaced ? .system(size: 17, design: .monospaced) : Fonts.bodyLarge)
+            .font(monospaced ? Font.mono(17) : Fonts.bodyLarge)
             .foregroundStyle(p.text)
             .textContentType(content)
             .keyboardType(keyboard)

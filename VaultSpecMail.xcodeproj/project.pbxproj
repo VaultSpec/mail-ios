@@ -17,10 +17,11 @@
 		149381E7BB71D43A2AA4B40F /* VaultSpecMailNotify.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 851E74401BAB4685FA012C57 /* VaultSpecMailNotify.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		17A188467B44E21C8BEEF51C /* xwing-vectors.json in Resources */ = {isa = PBXBuildFile; fileRef = AF61C3771F582E552DCB38E5 /* xwing-vectors.json */; };
 		1ABD22DCDB88ED5147F0A631 /* MessageList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 065A298DF1625487819FEA88 /* MessageList.swift */; };
-		27640C01149AC41699FC1887 /* PublicSans-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2FEDD9626B9A2799F4578A88 /* PublicSans-Variable.ttf */; };
+		1EDAA6C3DFCE6804A99B2EE9 /* IBMPlexMono-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0B22DFFB25FC253ADFBECBB3 /* IBMPlexMono-Bold.ttf */; };
 		29779203D9CD3E9B8F6B9CDF /* HtmlBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D07C3009B89F4B3336CB684 /* HtmlBody.swift */; };
 		2D6C60267EA03B1CAF2F547F /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA5E2DDB6DA028D9FF27256 /* NotificationService.swift */; };
 		2F36EE873FF4B5D084F84945 /* VaultSpecMailApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D013985FA026A0B7EE12119 /* VaultSpecMailApp.swift */; };
+		310674A492530F369389F63F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 06A22709B4E5404F43C4641D /* PrivacyInfo.xcprivacy */; };
 		36DE0899D4CCCEB1E1386031 /* MailboxTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B834BE2BD8173ED09D22C5CF /* MailboxTests.swift */; };
 		40008F885235B173479C1389 /* SecurityTint.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D6AA4EE96A64BEF8D2D3EF /* SecurityTint.swift */; };
 		46C7C129E31F2F347363D706 /* Draft.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F014F8B76BFA7F2A8AECBC /* Draft.swift */; };
@@ -28,6 +29,7 @@
 		56B1E29ACF44117D2DB1C771 /* NotifyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B0CC2A1142C4E0AEAC8EF35 /* NotifyTests.swift */; };
 		57E248F662B67F63441912AE /* Sorter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 046B91450D3ACB552C7BC8DD /* Sorter.swift */; };
 		59D501D146316BE09201546F /* Mail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 619C77B61619BCA8825E406C /* Mail.swift */; };
+		5A614996F46947910B870104 /* IBMPlexSans-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AB4051E710D3B937BC818FC1 /* IBMPlexSans-Variable.ttf */; };
 		5B851948C345F73F86A1F0DF /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F48DAF414B71F7F5E9093935 /* Theme.swift */; };
 		63F434AF2C6B278A92111A29 /* mime-vector.json in Resources */ = {isa = PBXBuildFile; fileRef = 1AF541A7EDEFC76EB9D5B686 /* mime-vector.json */; };
 		67762B4285E7E51A5286D423 /* MailLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72A4EC0974981E162424FC7 /* MailLogo.swift */; };
@@ -44,21 +46,24 @@
 		8F4A46E77B7A3F38935A2FE2 /* LiveMail.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D7CFB6C4729E88454762D6 /* LiveMail.swift */; };
 		8FCEBC08771CF8124FC289CA /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FF5DB55852CE5021B149FDC /* Notifications.swift */; };
 		99ABA07F9669C2D1E0B036B6 /* MimeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034DFC07A970832D8C791D19 /* MimeTests.swift */; };
+		9BA861018F3192F309A43184 /* AccessibilityAudit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 800D1F693D17C4A12B6FD83E /* AccessibilityAudit.swift */; };
+		9DC01C209701ADCFCFA41524 /* PhotoLocationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC6C2FA7E7BD9A2D71245A39 /* PhotoLocationTests.swift */; };
 		9E89FFF56BA019E1F6AE9831 /* VaultSpecAccount in Frameworks */ = {isa = PBXBuildFile; productRef = EC4A2D4DF7E4798DCCAC9649 /* VaultSpecAccount */; };
 		A902D4431D05AFF181DE57D0 /* NotifyGrant.swift in Sources */ = {isa = PBXBuildFile; fileRef = A827CD568983EFBA7B110EE0 /* NotifyGrant.swift */; };
 		AF1F1733EEA41AC11227E9FF /* VSM.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF83D9D0CF94AAFA2FE1C93B /* VSM.swift */; };
 		B0961181D9B40F9770E6CDC5 /* NewMailNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8421BC0542AC28D7CAC6614 /* NewMailNotice.swift */; };
 		B252399E05E24A5094B7F887 /* MimeReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF1AF8D64DB6984E9E8F7275 /* MimeReader.swift */; };
 		B960ECDE9B627C31C83AB8A7 /* SorterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22F8B9A533C525BF1A7EA18F /* SorterTests.swift */; };
+		BFCC6CBE1C3F1B55E35593FD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4322FA77AC67769E6409537C /* PrivacyInfo.xcprivacy */; };
 		C47281C4CAB8923A5D8B0A5A /* sorter-vectors.json in Resources */ = {isa = PBXBuildFile; fileRef = 0480A7D335ABE09CC1417252 /* sorter-vectors.json */; };
 		C5638DD1BA5DE9F6CE0FA5E1 /* sample-mail.json in Resources */ = {isa = PBXBuildFile; fileRef = C0FA762F88D4F213F251E13C /* sample-mail.json */; };
 		C70DD9319987744B47F3F114 /* NotifyGrant.swift in Sources */ = {isa = PBXBuildFile; fileRef = A827CD568983EFBA7B110EE0 /* NotifyGrant.swift */; };
 		CAC0D633D1FE2F33F8326D4D /* Sorter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 046B91450D3ACB552C7BC8DD /* Sorter.swift */; };
+		D36D4559AD06C2B4351EA1A6 /* IBMPlexMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D0564416158FDE0664D67C90 /* IBMPlexMono-Regular.ttf */; };
 		D5F32AB82B2C91D23D920E14 /* NewMailNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8421BC0542AC28D7CAC6614 /* NewMailNotice.swift */; };
 		DA1BA0A1DB4C517E37A9C3D9 /* Device.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6231FDB4E37C587510B05E5D /* Device.swift */; };
 		DB9575FF5395EFC9EF9A1106 /* vsm-vectors.json in Resources */ = {isa = PBXBuildFile; fileRef = F5584446B87FB71E9ADFC00B /* vsm-vectors.json */; };
 		DE275616BE2F816E94E67F72 /* VSP.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC2B3F5547838DD18AC184A /* VSP.swift */; };
-		E6BAC5901D04D05158EBB070 /* SourceSerif4-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 461CC020B48AB3C1A17A373A /* SourceSerif4-Variable.ttf */; };
 		E7B298451D6934AEEAA0D950 /* JSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14EC59255DE5C205915C3B08 /* JSON.swift */; };
 		EFA90F664FE95F6A391CC640 /* Icons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EC3A339995E633FC753D854 /* Icons.swift */; };
 		F4824F77C7868C9650264773 /* HTML.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0BA2C276622DA21C86ED304 /* HTML.swift */; };
@@ -70,6 +75,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		001ACB8BB86485C4D5E76D4C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8F620C993159090DFA48E0AF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1BC09E4DB1BAA0AE5655B51D;
+			remoteInfo = VaultSpecMail;
+		};
 		4A8B03690B168DBCB25F8ECC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 8F620C993159090DFA48E0AF /* Project object */;
@@ -106,21 +118,23 @@
 		0480A7D335ABE09CC1417252 /* sorter-vectors.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "sorter-vectors.json"; sourceTree = "<group>"; };
 		060AF6843BBF5D9C31F6C136 /* Auth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Auth.swift; sourceTree = "<group>"; };
 		065A298DF1625487819FEA88 /* MessageList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageList.swift; sourceTree = "<group>"; };
+		06A22709B4E5404F43C4641D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0731A6B1FDFF52446C2F68A2 /* VaultSpecMailTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VaultSpecMailTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0B22DFFB25FC253ADFBECBB3 /* IBMPlexMono-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Bold.ttf"; sourceTree = "<group>"; };
 		0B5F86E609911230F2253F3E /* MailApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailApp.swift; sourceTree = "<group>"; };
 		0D013985FA026A0B7EE12119 /* VaultSpecMailApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultSpecMailApp.swift; sourceTree = "<group>"; };
 		13146ED023CC7A20764F15EF /* SortingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortingView.swift; sourceTree = "<group>"; };
 		1330B599FE316AB731073BD6 /* Mailbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mailbox.swift; sourceTree = "<group>"; };
 		14EC59255DE5C205915C3B08 /* JSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSON.swift; sourceTree = "<group>"; };
+		16A1A68C0C00A2DE4EE29558 /* VaultSpecMailUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VaultSpecMailUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1AF541A7EDEFC76EB9D5B686 /* mime-vector.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "mime-vector.json"; sourceTree = "<group>"; };
 		1EC3A339995E633FC753D854 /* Icons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Icons.swift; sourceTree = "<group>"; };
 		22F8B9A533C525BF1A7EA18F /* SorterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SorterTests.swift; sourceTree = "<group>"; };
-		2FEDD9626B9A2799F4578A88 /* PublicSans-Variable.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "PublicSans-Variable.ttf"; sourceTree = "<group>"; };
 		3FF5DB55852CE5021B149FDC /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
+		4322FA77AC67769E6409537C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4372177E748ADB55B72A4090 /* Tour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tour.swift; sourceTree = "<group>"; };
 		4385C609A1EE656410B54A05 /* ComposeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeView.swift; sourceTree = "<group>"; };
 		44BCDA889DE3231B176F352A /* SendTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendTests.swift; sourceTree = "<group>"; };
-		461CC020B48AB3C1A17A373A /* SourceSerif4-Variable.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SourceSerif4-Variable.ttf"; sourceTree = "<group>"; };
 		46956F75F92D1AB44681FFD4 /* MailApi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailApi.swift; sourceTree = "<group>"; };
 		50FE25F1C975E73E60E0CDF4 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		5C32FA312E7DEA129B73FEC4 /* Drawer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Drawer.swift; sourceTree = "<group>"; };
@@ -130,6 +144,7 @@
 		6E543F4189FA433B7B830B4E /* MailStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailStore.swift; sourceTree = "<group>"; };
 		74E81FA789CE8E60667512D1 /* CryptoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoTests.swift; sourceTree = "<group>"; };
 		7CA495EDCC22F51E32EAAF8F /* Reader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reader.swift; sourceTree = "<group>"; };
+		800D1F693D17C4A12B6FD83E /* AccessibilityAudit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityAudit.swift; sourceTree = "<group>"; };
 		8216A0F616F0A18060FA7760 /* VaultSpecMail.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VaultSpecMail.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		851E74401BAB4685FA012C57 /* VaultSpecMailNotify.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = VaultSpecMailNotify.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B0CC2A1142C4E0AEAC8EF35 /* NotifyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotifyTests.swift; sourceTree = "<group>"; };
@@ -140,6 +155,8 @@
 		A6F014F8B76BFA7F2A8AECBC /* Draft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Draft.swift; sourceTree = "<group>"; };
 		A827CD568983EFBA7B110EE0 /* NotifyGrant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotifyGrant.swift; sourceTree = "<group>"; };
 		A8421BC0542AC28D7CAC6614 /* NewMailNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewMailNotice.swift; sourceTree = "<group>"; };
+		AB4051E710D3B937BC818FC1 /* IBMPlexSans-Variable.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexSans-Variable.ttf"; sourceTree = "<group>"; };
+		AC6C2FA7E7BD9A2D71245A39 /* PhotoLocationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLocationTests.swift; sourceTree = "<group>"; };
 		AE71CECE77321DD41F81F4BB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AF61C3771F582E552DCB38E5 /* xwing-vectors.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "xwing-vectors.json"; sourceTree = "<group>"; };
 		B834BE2BD8173ED09D22C5CF /* MailboxTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailboxTests.swift; sourceTree = "<group>"; };
@@ -150,6 +167,7 @@
 		C4E13AB2FD3E1C22A75A4AAD /* VSMSend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VSMSend.swift; sourceTree = "<group>"; };
 		CCC2B3F5547838DD18AC184A /* VSP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VSP.swift; sourceTree = "<group>"; };
 		CD9BE27E2FA712382D4F902B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D0564416158FDE0664D67C90 /* IBMPlexMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Regular.ttf"; sourceTree = "<group>"; };
 		D0BA2C276622DA21C86ED304 /* HTML.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTML.swift; sourceTree = "<group>"; };
 		D4D7CFB6C4729E88454762D6 /* LiveMail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMail.swift; sourceTree = "<group>"; };
 		DCB6442DD6903C355178864E /* AccountModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountModel.swift; sourceTree = "<group>"; };
@@ -221,8 +239,9 @@
 		6927AB24A22C467B26B8919C /* fonts */ = {
 			isa = PBXGroup;
 			children = (
-				2FEDD9626B9A2799F4578A88 /* PublicSans-Variable.ttf */,
-				461CC020B48AB3C1A17A373A /* SourceSerif4-Variable.ttf */,
+				0B22DFFB25FC253ADFBECBB3 /* IBMPlexMono-Bold.ttf */,
+				D0564416158FDE0664D67C90 /* IBMPlexMono-Regular.ttf */,
+				AB4051E710D3B937BC818FC1 /* IBMPlexSans-Variable.ttf */,
 			);
 			path = fonts;
 			sourceTree = "<group>";
@@ -254,6 +273,7 @@
 			children = (
 				CD9BE27E2FA712382D4F902B /* Info.plist */,
 				BAA5E2DDB6DA028D9FF27256 /* NotificationService.swift */,
+				06A22709B4E5404F43C4641D /* PrivacyInfo.xcprivacy */,
 			);
 			path = VaultSpecMailNotify;
 			sourceTree = "<group>";
@@ -285,6 +305,14 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		AA3EE50C2C972743999608ED /* VaultSpecMailUITests */ = {
+			isa = PBXGroup;
+			children = (
+				800D1F693D17C4A12B6FD83E /* AccessibilityAudit.swift */,
+			);
+			path = VaultSpecMailUITests;
+			sourceTree = "<group>";
+		};
 		C3AC0BF229A55FF3C20CF2FB /* VaultSpecMailTests */ = {
 			isa = PBXGroup;
 			children = (
@@ -292,6 +320,7 @@
 				B834BE2BD8173ED09D22C5CF /* MailboxTests.swift */,
 				034DFC07A970832D8C791D19 /* MimeTests.swift */,
 				9B0CC2A1142C4E0AEAC8EF35 /* NotifyTests.swift */,
+				AC6C2FA7E7BD9A2D71245A39 /* PhotoLocationTests.swift */,
 				44BCDA889DE3231B176F352A /* SendTests.swift */,
 				22F8B9A533C525BF1A7EA18F /* SorterTests.swift */,
 				096D5547B8DCCD958B6AAD7F /* spec */,
@@ -305,6 +334,7 @@
 				DE70A2525280A2D04C2CCF0D /* VaultSpecMail */,
 				8856102F906695436ACDD235 /* VaultSpecMailNotify */,
 				C3AC0BF229A55FF3C20CF2FB /* VaultSpecMailTests */,
+				AA3EE50C2C972743999608ED /* VaultSpecMailUITests */,
 				F5A71E9AC4100E216B7B5942 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -313,6 +343,7 @@
 			isa = PBXGroup;
 			children = (
 				AE71CECE77321DD41F81F4BB /* Info.plist */,
+				4322FA77AC67769E6409537C /* PrivacyInfo.xcprivacy */,
 				4A7F7005B63BD27667A51A71 /* Account */,
 				F1154C9050F730F6F055B57A /* App */,
 				34150D125B0995E20FEF7265 /* Crypto */,
@@ -351,6 +382,7 @@
 				8216A0F616F0A18060FA7760 /* VaultSpecMail.app */,
 				851E74401BAB4685FA012C57 /* VaultSpecMailNotify.appex */,
 				0731A6B1FDFF52446C2F68A2 /* VaultSpecMailTests.xctest */,
+				16A1A68C0C00A2DE4EE29558 /* VaultSpecMailUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -385,6 +417,7 @@
 			buildConfigurationList = 4321687539B548EFC08C6F74 /* Build configuration list for PBXNativeTarget "VaultSpecMailNotify" */;
 			buildPhases = (
 				BCEB1B85493620D26CE8B6F1 /* Sources */,
+				15759E1B51EE456F11709F0D /* Resources */,
 			);
 			buildRules = (
 			);
@@ -396,6 +429,24 @@
 			productName = VaultSpecMailNotify;
 			productReference = 851E74401BAB4685FA012C57 /* VaultSpecMailNotify.appex */;
 			productType = "com.apple.product-type.app-extension";
+		};
+		73C14B5AA7E8639544A3CDEB /* VaultSpecMailUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4802F19376EE9FDF09E7B455 /* Build configuration list for PBXNativeTarget "VaultSpecMailUITests" */;
+			buildPhases = (
+				A9F9E86C565DBA78D357CF63 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				36356C1C40DE1B70F42565E4 /* PBXTargetDependency */,
+			);
+			name = VaultSpecMailUITests;
+			packageProductDependencies = (
+			);
+			productName = VaultSpecMailUITests;
+			productReference = 16A1A68C0C00A2DE4EE29558 /* VaultSpecMailUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		D2F452E0A2FC80AC677B4ADB /* VaultSpecMailTests */ = {
 			isa = PBXNativeTarget;
@@ -433,6 +484,10 @@
 						DevelopmentTeam = K5KR26N33M;
 						ProvisioningStyle = Automatic;
 					};
+					73C14B5AA7E8639544A3CDEB = {
+						DevelopmentTeam = K5KR26N33M;
+						TestTargetID = 1BC09E4DB1BAA0AE5655B51D;
+					};
 					D2F452E0A2FC80AC677B4ADB = {
 						DevelopmentTeam = K5KR26N33M;
 					};
@@ -458,6 +513,7 @@
 				1BC09E4DB1BAA0AE5655B51D /* VaultSpecMail */,
 				72926186C8529441A125484D /* VaultSpecMailNotify */,
 				D2F452E0A2FC80AC677B4ADB /* VaultSpecMailTests */,
+				73C14B5AA7E8639544A3CDEB /* VaultSpecMailUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -468,8 +524,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAD40A8854E6E084316A5F9E /* Assets.xcassets in Resources */,
-				27640C01149AC41699FC1887 /* PublicSans-Variable.ttf in Resources */,
-				E6BAC5901D04D05158EBB070 /* SourceSerif4-Variable.ttf in Resources */,
+				1EDAA6C3DFCE6804A99B2EE9 /* IBMPlexMono-Bold.ttf in Resources */,
+				D36D4559AD06C2B4351EA1A6 /* IBMPlexMono-Regular.ttf in Resources */,
+				5A614996F46947910B870104 /* IBMPlexSans-Variable.ttf in Resources */,
+				BFCC6CBE1C3F1B55E35593FD /* PrivacyInfo.xcprivacy in Resources */,
 				C5638DD1BA5DE9F6CE0FA5E1 /* sample-mail.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -482,6 +540,14 @@
 				C47281C4CAB8923A5D8B0A5A /* sorter-vectors.json in Resources */,
 				DB9575FF5395EFC9EF9A1106 /* vsm-vectors.json in Resources */,
 				17A188467B44E21C8BEEF51C /* xwing-vectors.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		15759E1B51EE456F11709F0D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				310674A492530F369389F63F /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -540,8 +606,17 @@
 				36DE0899D4CCCEB1E1386031 /* MailboxTests.swift in Sources */,
 				99ABA07F9669C2D1E0B036B6 /* MimeTests.swift in Sources */,
 				56B1E29ACF44117D2DB1C771 /* NotifyTests.swift in Sources */,
+				9DC01C209701ADCFCFA41524 /* PhotoLocationTests.swift in Sources */,
 				53223BD0C5D31C5AC9EF50F6 /* SendTests.swift in Sources */,
 				B960ECDE9B627C31C83AB8A7 /* SorterTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A9F9E86C565DBA78D357CF63 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9BA861018F3192F309A43184 /* AccessibilityAudit.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -566,6 +641,11 @@
 			isa = PBXTargetDependency;
 			target = 1BC09E4DB1BAA0AE5655B51D /* VaultSpecMail */;
 			targetProxy = 8A8CFE795305A30D217DB3B0 /* PBXContainerItemProxy */;
+		};
+		36356C1C40DE1B70F42565E4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1BC09E4DB1BAA0AE5655B51D /* VaultSpecMail */;
+			targetProxy = 001ACB8BB86485C4D5E76D4C /* PBXContainerItemProxy */;
 		};
 		B20A4CEC09EFA83A3208D262 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -655,6 +735,24 @@
 			};
 			name = Release;
 		};
+		8942B30ADD6C31F51B3EA4D2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.vaultspec.mail.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = VaultSpecMail;
+			};
+			name = Debug;
+		};
 		BE7029EF3468501080BA0E50 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -692,6 +790,24 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VaultSpecMail.app/VaultSpecMail";
 			};
 			name = Debug;
+		};
+		C77EFAEA45A1DA6EFE9059B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.vaultspec.mail.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = VaultSpecMail;
+			};
+			name = Release;
 		};
 		DA31077116BDBFB2499109B8 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -830,6 +946,15 @@
 			buildConfigurations = (
 				3D6C7A817753B0E788FC0FD3 /* Debug */,
 				7AFA6B6999A22CFDA3D3A4E8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4802F19376EE9FDF09E7B455 /* Build configuration list for PBXNativeTarget "VaultSpecMailUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8942B30ADD6C31F51B3EA4D2 /* Debug */,
+				C77EFAEA45A1DA6EFE9059B8 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

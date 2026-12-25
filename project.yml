@@ -161,15 +161,31 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/VaultSpecMail.app/VaultSpecMail"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  # Accessibility audit of the sample mailbox's screens (slow: skip it in quick runs with -skip-testing:VaultSpecMailUITests)
+  VaultSpecMailUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: VaultSpecMailUITests
+    dependencies:
+      - target: VaultSpecMail
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vaultspec.mail.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        TEST_TARGET_NAME: VaultSpecMail
 schemes:
   VaultSpecMail:
     build:
       targets:
         VaultSpecMail: all
         VaultSpecMailTests: [test]
+        VaultSpecMailUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
         - VaultSpecMailTests
+        - VaultSpecMailUITests

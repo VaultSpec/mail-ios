@@ -85,11 +85,15 @@ struct MailApp: View {
             let layout = MailLayout(width: geo.size.width)
             ZStack {
                 p.background.ignoresSafeArea()
-                switch layout {
-                case .phone: phone
-                case .split: split
-                case .wide: wide
+                Group {
+                    switch layout {
+                    case .phone: phone
+                    case .split: split
+                    case .wide: wide
+                    }
                 }
+                // With the drawer open, only the drawer is there for VoiceOver and Switch Control
+                .accessibilityHidden(layout != .wide && ui.drawerOpen)
                 if layout != .wide { drawerOverlay }
                 ToastHost(ui: ui, lifted: layout != .wide && ui.openId == nil && !ui.place.isPage)
                 if ui.touring {

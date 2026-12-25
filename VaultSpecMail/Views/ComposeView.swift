@@ -1,4 +1,5 @@
 import PhotosUI
+import ImageIO
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -74,6 +75,15 @@ struct ComposeView: View {
         return wrong.joined(separator: " ")
     }
 
+    /// While typing: a comma, semicolon or space finishes the addresses before it. What comes after is still being
+    /// typed, so it stays in the field untouched (replacing the whole field mid-word could lose fast keystrokes).
+    private func addFinished(_ raw: String, into list: inout [Person]) -> String {
+        guard let cut = raw.lastIndex(where: { $0 == "," || $0 == ";" || $0.isWhitespace }) else { return raw }
+        let rest = String(raw[raw.index(after: cut)...])
+        let kept = add(String(raw[..<cut]), into: &list)
+        return kept.isEmpty ? rest : kept + " " + rest
+    }
+
     private func withTyped(_ list: [Person], _ typed: String) -> [Person] {
         let t = typed.trimmingCharacters(in: .whitespaces)
         guard Self.isEmail(t), !list.contains(where: { $0.email.caseInsensitiveCompare(t) == .orderedSame }) else { return list }
@@ -116,13 +126,13 @@ struct ComposeView: View {
                     fromRow
                     Hairline()
                     RecipientRow(label: "To", list: $to, typing: $typingTo, focus: $focus, field: .to,
-                                 add: { typingTo = add(typingTo, into: &to) }) {
+                                 add: { typingTo = add(typingTo, into: &to) }, separated: { typingTo = addFinished(typingTo, into: &to) }) {
                         if !showCc { TextAction(label: "Cc") { showCc = true; focus = .cc } }
                     }
                     Hairline()
                     if showCc {
                         RecipientRow(label: "Cc", list: $cc, typing: $typingCc, focus: $focus, field: .cc,
-                                     add: { typingCc = add(typingCc, into: &cc) }) { EmptyView() }
+                                     add: { typingCc = add(typingCc, into: &cc) }, separated: { typingCc = addFinished(typingCc, into: &cc) }) { EmptyView() }
                         Hairline()
                     }
                     if let bad {
@@ -191,14 +201,48 @@ struct ComposeView: View {
             Task {
                 var picked: [VSM.OutFile] = []
                 for (i, item) in items.enumerated() {
-                    guard let data = try? await item.loadTransferable(type: Data.self) else { continue }
+                    guard var data = try? await item.loadTransferable(type: Data.self) else { continue }
                     let type = item.supportedContentTypes.first ?? .jpeg
+                    // Where a photo was taken stays on this device
+                    if type.conforms(to: .image), let clean = Self.withoutLocation(data) { data = clean }
                     let ext = type.preferredFilenameExtension ?? "jpg"
                     picked.append(VSM.OutFile(name: "Photo \(files.count + i + 1).\(ext)", type: type.preferredMIMEType ?? "application/octet-stream", data: data))
                 }
                 attach(picked)
             }
         }
+    }
+
+    /// The same image with its GPS metadata removed (the rest of the metadata, like orientation, is kept), copied
+    /// without re-encoding where possible; an image with no location comes back unchanged. nil when it can't be read
+    /// as an image (then it's attached as the file it is).
+    nonisolated static func withoutLocation(_ data: Data) -> Data? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil), let type = CGImageSourceGetType(source) else { return nil }
+        let count = CGImageSourceGetCount(source)
+        guard count > 0 else { return nil }
+        func hasLocation(_ d: Data) -> Bool {
+            guard let s = CGImageSourceCreateWithData(d as CFData, nil) else { return true }
+            return (0..<CGImageSourceGetCount(s)).contains { (CGImageSourceCopyPropertiesAtIndex(s, $0, nil) as? [CFString: Any])?[kCGImagePropertyGPSDictionary] != nil }
+        }
+        if !hasLocation(data) { return data }
+        // One frame: copy it as it is, with the image's own metadata minus GPS (the flag only applies when the
+        // metadata is passed in)
+        if count == 1, let meta = CGImageSourceCopyMetadataAtIndex(source, 0, nil) {
+            let out = NSMutableData()
+            if let dest = CGImageDestinationCreateWithData(out, type, 1, nil),
+               CGImageDestinationCopyImageSource(dest, source, [kCGImageDestinationMetadata: meta, kCGImageMetadataShouldExcludeGPS: true] as CFDictionary, nil),
+               !hasLocation(out as Data) { return out as Data }
+        }
+        // Otherwise (several frames, or the copy kept it): write each frame again with GPS cleared
+        let out = NSMutableData()
+        guard let dest = CGImageDestinationCreateWithData(out, type, count, nil) else { return nil }
+        for i in 0..<count {
+            var props = (CGImageSourceCopyPropertiesAtIndex(source, i, nil) as? [CFString: Any]) ?? [:]
+            props[kCGImagePropertyGPSDictionary] = kCFNull
+            CGImageDestinationAddImageFromSource(dest, source, i, props as CFDictionary)
+        }
+        guard CGImageDestinationFinalize(dest), !hasLocation(out as Data) else { return nil }
+        return out as Data
     }
 
     nonisolated private static func read(_ url: URL) -> VSM.OutFile? {
@@ -216,7 +260,8 @@ struct ComposeView: View {
             ToolButton(icon: .arrowLeft, label: "Save draft and close", color: p.text) { close() }
                 .disabled(sending)
             Text(title).font(Fonts.titleMedium).foregroundStyle(p.text)
-                .lineLimit(1)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
             Menu {
@@ -253,7 +298,7 @@ struct ComposeView: View {
             } label: {
                 FieldRow(label: "From") {
                     HStack {
-                        Text(from).font(Fonts.bodyLarge).foregroundStyle(p.text).lineLimit(1)
+                        Text(from).font(Fonts.bodyLarge).foregroundStyle(p.text).lineLimit(3).multilineTextAlignment(.leading)
                         Spacer()
                         PhIcon(.caretDown, size: 16, color: p.muted)
                     }
@@ -262,7 +307,7 @@ struct ComposeView: View {
             }
             .accessibilityLabel("From \(from)")
         } else {
-            FieldRow(label: "From") { Text(from).font(Fonts.bodyLarge).foregroundStyle(p.body).lineLimit(1) }
+            FieldRow(label: "From") { Text(from).font(Fonts.bodyLarge).foregroundStyle(p.body).lineLimit(3) }
         }
     }
 
@@ -289,13 +334,17 @@ private struct FieldRow<Content: View>: View {
     let label: String
     @ViewBuilder let content: Content
     @Environment(\.palette) private var p
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: 0) {
-            Text(label).font(Fonts.bodyMedium).foregroundStyle(p.muted).frame(width: 64, alignment: .leading)
+        // At the accessibility text sizes the label goes above the field instead of beside it
+        let big = typeSize.isAccessibilitySize
+        AnyLayout(big ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 0))) {
+            Text(label).font(Fonts.bodyMedium).foregroundStyle(p.muted).frame(width: big ? nil : 64, alignment: .leading)
             content.frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, Space.xl)
+        .padding(.vertical, big ? Space.sm : 0)
         .frame(minHeight: 52)
     }
 }
@@ -322,12 +371,15 @@ private struct RecipientRow<Field: Hashable, Trailing: View>: View {
     var focus: FocusState<Field?>.Binding
     let field: Field
     let add: () -> Void
+    let separated: () -> Void
     @ViewBuilder let trailing: Trailing
     @Environment(\.palette) private var p
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(alignment: .top, spacing: 0) {
-            Text(label).font(Fonts.bodyMedium).foregroundStyle(p.muted).frame(width: 64, alignment: .leading).padding(.top, 15)
+        let big = typeSize.isAccessibilitySize
+        AnyLayout(big ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(alignment: .top, spacing: 0))) {
+            Text(label).font(Fonts.bodyMedium).foregroundStyle(p.muted).frame(width: big ? nil : 64, alignment: .leading).padding(.top, big ? Space.sm : 15)
             Flow(spacing: 6, fillLast: true) {
                 ForEach(list, id: \.email) { person in chip(person) }
                 TextField("", text: $typing, prompt: Text(list.isEmpty ? "name@vaultspecmail.com" : "").foregroundStyle(p.faint))
@@ -339,7 +391,13 @@ private struct RecipientRow<Field: Hashable, Trailing: View>: View {
                     .submitLabel(.next)
                     .focused(focus, equals: field)
                     .onSubmit(add)
-                    .onChange(of: typing) { _, v in if v.contains(where: { $0 == "," || $0 == ";" || $0 == " " }) { add() } }
+                    // Finished addresses turn into chips once typing pauses: changing the field while keys are still
+                    // arriving (the chip moves the field to a new line) would drop the next keystrokes
+                    .task(id: typing) {
+                        guard typing.contains(where: { $0 == "," || $0 == ";" || $0 == " " }) else { return }
+                        try? await Task.sleep(for: .milliseconds(600))
+                        if !Task.isCancelled { separated() }
+                    }
                     .onChange(of: focus.wrappedValue) { old, now in if old == field && now != field { add() } }
                     .frame(minWidth: 140, minHeight: 36)
                     .accessibilityLabel("\(label) addresses")

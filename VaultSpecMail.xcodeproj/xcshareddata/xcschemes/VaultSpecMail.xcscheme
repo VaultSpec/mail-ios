@@ -35,6 +35,20 @@
                ReferencedContainer = "container:VaultSpecMail.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "73C14B5AA7E8639544A3CDEB"
+               BuildableName = "VaultSpecMailUITests.xctest"
+               BlueprintName = "VaultSpecMailUITests"
+               ReferencedContainer = "container:VaultSpecMail.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -61,6 +75,17 @@
                BlueprintIdentifier = "D2F452E0A2FC80AC677B4ADB"
                BuildableName = "VaultSpecMailTests.xctest"
                BlueprintName = "VaultSpecMailTests"
+               ReferencedContainer = "container:VaultSpecMail.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "73C14B5AA7E8639544A3CDEB"
+               BuildableName = "VaultSpecMailUITests.xctest"
+               BlueprintName = "VaultSpecMailUITests"
                ReferencedContainer = "container:VaultSpecMail.xcodeproj">
             </BuildableReference>
          </TestableReference>

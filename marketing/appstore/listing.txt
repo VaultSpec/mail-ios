@@ -1,0 +1,51 @@
+VaultSpec Mail — App Store listing (draft for App Store Connect; the release itself is done by hand)
+
+App name (30): VaultSpec Mail
+Subtitle (30): Sealed mail, sorted for you
+Category: Productivity (secondary: Business)
+Age rating: 4+
+Price: Free (plans are bought on the web)
+
+Promotional text (170):
+Your inbox, sealed for you alone. Mail is opened only on your devices and sorted on your iPhone, so nobody else reads it, VaultSpec included.
+
+Description:
+VaultSpec Mail is email that stays sealed until it reaches you.
+
+Every message to your VaultSpec address is locked with post-quantum keys that only your devices hold. It's opened and sorted here on your iPhone or iPad, never on a server. VaultSpec can't read your mail, and neither can anyone else.
+
+SORTED ON YOUR DEVICE
+Primary, Work, Transactional, Updates, Newsletters, Social and Travel. Each message says why it landed where it did, and a rule you make on one device sorts the next message the same way everywhere.
+
+SEALED UNTIL OPENED
+Unopened mail stays tinted. The envelope header shows who sent it, which address it reached, and whether it was end-to-end encrypted or arrived from outside.
+
+WRITE TO ANYONE
+Messages between VaultSpec addresses are end-to-end encrypted. Mail to Gmail, Outlook and everyone else is sent over TLS and signed, so it lands in the inbox, not in spam. Drafts, attachments, reply all and forward work as you'd expect.
+
+ONE ACCOUNT FOR VAULTSPEC
+The same account opens Mail, Pass and Drive. Pick a username on vaultspecmail.com or vaultspec.me, add an alias, and keep a recovery key that only you hold.
+
+NOTIFICATIONS THAT STAY PRIVATE
+New mail is opened on your iPhone to show who it's from and the subject. Choose which sections alert you; the rest arrive quietly.
+
+Also: Face ID unlock, light and dark appearance, iPad split view, VoiceOver and large text.
+
+Keywords (100):
+email,encrypted,private,secure mail,post-quantum,inbox,end-to-end,privacy,mail app,vaultspec
+
+Support URL: https://vaultspec.me/support
+Marketing URL: https://vaultspec.me
+Privacy policy URL: https://vaultspec.me/privacy
+
+What's New (1.0): First release.
+
+App Privacy answers (matches VaultSpecMail/PrivacyInfo.xcprivacy):
+- Tracking: No.
+- Data linked to you, for App Functionality only: Contact Info → Email Address (your VaultSpec addresses); Identifiers → User ID (your account).
+- Emails, attachments, contacts and sorting rules are end-to-end encrypted on the device; VaultSpec can't read them, so under Apple's definition they are not collected.
+- No analytics, no advertising, no third-party SDKs.
+
+Export compliance: the app uses encryption (CryptoKit: X-Wing / ML-KEM, AES-GCM, HKDF; TLS). Answer the questions in App Store Connect; do not set ITSAppUsesNonExemptEncryption without deciding it.
+
+Screenshots: marketing/appstore/iphone-*.png (1320×2868, 6.9") and ipad-*.png (2064×2752, 13"), from the sample mailbox. Re-render: swift marketing/appstore/source/render_store.swift

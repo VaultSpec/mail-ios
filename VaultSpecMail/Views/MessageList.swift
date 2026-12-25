@@ -165,6 +165,9 @@ struct MessageRow: View {
     let action: () -> Void
     @Environment(\.palette) private var p
     @Environment(\.accessibilityReduceMotion) private var reduced
+    /// At the accessibility text sizes a row wraps rather than cutting its words off.
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private var lines: Int? { typeSize.isAccessibilitySize ? nil : 1 }
 
     var body: some View {
         let m = message
@@ -179,26 +182,26 @@ struct MessageRow: View {
                     .frame(width: 10)
                     .animation(.easeOut(duration: reduced ? 0.15 : 0.5), value: m.unread)
                     VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: Space.sm) {
+                        AnyLayout(typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: Space.sm))) {
                             HStack(spacing: Space.xs) {
                                 name(person).font(Fonts.bodyMedium.weight(m.unread ? .bold : .medium))
                                     .foregroundStyle(m.unread ? p.text : p.body)
-                                    .lineLimit(1)
+                                    .lineLimit(lines)
                                 if m.starred { PhIcon(.starFill, size: 13, color: p.favorite) }
                             }
-                            Spacer(minLength: 0)
-                            if m.unread { Circle().fill(p.seal).frame(width: 7, height: 7) }
+                            if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                            if m.unread && !typeSize.isAccessibilitySize { Circle().fill(p.seal).frame(width: 7, height: 7) }
                             Text(MailDates.short(m.date)).font(Fonts.labelSmall.weight(m.unread ? .semibold : .medium))
                                 .foregroundStyle(m.unread ? p.text : p.muted)
                         }
                         Text("\(Text(m.subject).foregroundStyle(m.unread ? p.text : p.body).fontWeight(m.unread ? .semibold : .regular))\(Text(m.preview.isEmpty ? "" : " — \(m.preview)").foregroundStyle(p.muted))")
                             .font(Fonts.bodySmall)
-                            .lineLimit(1)
+                            .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
                         if !m.attachments.isEmpty && (!m.remote || m.bodyLoaded) {
                             HStack(spacing: Space.xs) {
                                 PhIcon(.paperclip, size: 13, color: p.muted)
                                 Text(m.attachments.count == 1 ? m.attachments[0].name : "\(m.attachments.count) files")
-                                    .font(Fonts.bodySmall).foregroundStyle(p.muted).lineLimit(1)
+                                    .font(Fonts.bodySmall).foregroundStyle(p.muted).lineLimit(lines)
                             }
                             .padding(.top, 2)
                         }
