@@ -114,6 +114,28 @@ final class Mailbox {
 
     func remove(_ id: String) { messages.removeAll { $0.id == id } }
 
+    // The sample inbox: what's written stays on this screen only, as on the web and Android
+
+    private static func paragraphs(_ text: String) -> [String] {
+        text.split(separator: /\n{2,}/).map { String($0).trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+    }
+
+    func sampleSend(_ d: Draft) {
+        if let id = d.id { messages.removeAll { $0.id == id && $0.folder == .drafts } }
+        let m = Message(id: UUID().uuidString, from: Person(name: me.name, email: d.from.isEmpty ? me.email : d.from), to: d.to, cc: d.cc,
+                        subject: d.subject.trimmingCharacters(in: .whitespaces).isEmpty ? "(No subject)" : d.subject,
+                        body: Self.paragraphs(d.text), date: .now, folder: .sent, e2e: (d.to + d.cc).allSatisfy { isVaultSpecAddress($0.email) })
+        messages.insert(m, at: 0)
+    }
+
+    func sampleDraft(_ d: Draft) {
+        let id = d.id ?? UUID().uuidString
+        messages.removeAll { $0.id == id }
+        messages.insert(Message(id: id, from: me, to: d.to, cc: d.cc,
+                                subject: d.subject.trimmingCharacters(in: .whitespaces).isEmpty ? "(No subject)" : d.subject,
+                                body: Self.paragraphs(d.text), date: .now, folder: .drafts), at: 0)
+    }
+
     /// Move one message, or with `always` every message from its sender (a rule). Out of Spam too, as on the web.
     func move(_ m: Message, to sectionId: String, always: Bool) {
         if always {

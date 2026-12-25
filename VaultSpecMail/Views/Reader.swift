@@ -112,7 +112,10 @@ struct ReaderView: View {
                     ToolPill(icon: .restore, title: "Restore") { toFolder(m, .inbox) }
                     ToolPill(icon: .trash, title: "Delete forever", danger: true) { ui.confirmDelete = m }
                 }
-            case .drafts: ToolPill(icon: .penLine, title: "Edit draft") { ui.later("Editing drafts") }
+            case .drafts:
+                ToolPill(icon: .penLine, title: "Edit draft") {
+                    if !m.remote || m.bodyLoaded { ui.compose(Drafts.edit(m, files: live?.outFiles(m.id) ?? []), title: "Draft") }
+                }
             default: EmptyView()
             }
             Spacer(minLength: 0)
@@ -189,9 +192,17 @@ struct ReaderView: View {
         let mine = box.mine.isEmpty ? [box.me.email] : box.mine
         let others = (m.to + m.cc).count { p in !mine.contains { $0.caseInsensitiveCompare(p.email) == .orderedSame } }
         return FlowLayout(spacing: Space.sm) {
-            PrimaryButton(title: m.folder == .sent ? "Write again" : "Reply", icon: .reply) { ui.later("Replying") }
-            if m.folder != .sent && others > 0 { SecondaryButton(title: "Reply all", icon: .replyAll) { ui.later("Replying") } }
-            if !m.remote || m.bodyLoaded { SecondaryButton(title: "Forward", icon: .forward) { ui.later("Forwarding") } }
+            PrimaryButton(title: m.folder == .sent ? "Write again" : "Reply", icon: .reply) {
+                ui.compose(Drafts.reply(m, mine: mine, all: false), title: m.folder == .sent ? "New message" : "Reply")
+            }
+            if m.folder != .sent && others > 0 {
+                SecondaryButton(title: "Reply all", icon: .replyAll) { ui.compose(Drafts.reply(m, mine: mine, all: true), title: "Reply all") }
+            }
+            if !m.remote || m.bodyLoaded {
+                SecondaryButton(title: "Forward", icon: .forward) {
+                    ui.compose(Drafts.forward(m, files: live?.outFiles(m.id) ?? [], mine: mine), title: "Forward")
+                }
+            }
         }
     }
 

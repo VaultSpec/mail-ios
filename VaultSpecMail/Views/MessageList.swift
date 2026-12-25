@@ -65,7 +65,7 @@ struct MessageList: View {
         .refreshable(enabled: live != nil) { await live?.refresh() }
         .overlay(alignment: .bottomTrailing) {
             if showCompose {
-                PrimaryButton(title: "New message", icon: .penLine, tall: true) { ui.later("Writing messages") }
+                PrimaryButton(title: "New message", icon: .penLine, tall: true) { ui.compose() }
                     .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
                     .tourTarget("compose.list")
                     .padding(Space.lg)

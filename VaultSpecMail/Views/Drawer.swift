@@ -101,7 +101,7 @@ struct DrawerContent: View {
 
     private func compose() {
         ui.drawerOpen = false
-        ui.later("Writing messages")
+        ui.compose()
     }
 }
 

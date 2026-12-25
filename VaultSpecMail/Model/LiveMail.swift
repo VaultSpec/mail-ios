@@ -108,6 +108,43 @@ final class LiveMail {
 
     func file(_ id: String, _ index: Int) -> MimeReader.File? { session.file(id, index) }
 
+    func outFiles(_ id: String) -> [VSM.OutFile] { session.outFiles(id) }
+
+    /// Sends; returns what to say when it worked, or nil after setting `problem` (the composer stays open).
+    func send(_ d: Draft) async -> String? {
+        do {
+            let e2e = try await session.send(d)
+            await sync()
+            return e2e ? "Sent, end-to-end encrypted" : "Sent"
+        } catch is MailOffline {
+            status = .offline
+            problem = "You're offline. Your message is still here."
+        } catch let e as MailSession.SendError {
+            problem = e.message
+        } catch let e as MailError {
+            problem = e.message.isEmpty ? "Couldn't send. Your message is still here." : e.message
+        } catch {
+            problem = "Couldn't send. Your message is still here."
+        }
+        return nil
+    }
+
+    /// Keeps what was written as a draft, encrypted to your own key. Returns what to say, or nil after setting
+    /// `problem` (the draft is opened again so nothing is lost).
+    func saveDraft(_ d: Draft) async -> String? {
+        do {
+            try await session.saveDraft(d)
+            await sync()
+            return "Draft saved, encrypted"
+        } catch is MailOffline {
+            status = .offline
+            problem = "You're offline, so the draft wasn't saved. It's still open."
+        } catch {
+            problem = "Couldn't save the draft: \(error.localizedDescription)"
+        }
+        return nil
+    }
+
     /// Deletes for good on the server, then here. False when it couldn't (offline), so the message stays.
     func remove(_ id: String) async -> Bool {
         do {

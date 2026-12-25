@@ -361,6 +361,105 @@ final class MailSession {
         store.save(snap)
     }
 
+    // MARK: Writing: drafts and sending, the same steps as the web's live/session.ts and Android's MailSession
+
+    /// This device holds no key for the address, the recipient doesn't exist, or a published key didn't check out.
+    struct SendError: Error, LocalizedError {
+        let message: String
+        var errorDescription: String? { message }
+    }
+
+    private static let draftId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.ignoresCase()
+
+    private func ownKey(_ address: String) throws -> (id: String, xwing: Data) {
+        guard let k = keys.values.first(where: { $0.address.caseInsensitiveCompare(address) == .orderedSame && $0.active }) else {
+            throw SendError(message: "This address has no key on this \(deviceWord) yet.")
+        }
+        return (k.id, try k.keys.publicKeys().xwing)
+    }
+
+    private func outgoing(_ d: Draft) -> (VSM.Outgoing, Data) {
+        let from = d.from.lowercased()
+        func vp(_ p: Person) -> VSM.Person { VSM.Person(name: p.name == p.email ? "" : p.name, address: p.email.trimmingCharacters(in: .whitespaces)) }
+        let m = VSM.Outgoing(from: VSM.Person(name: account.username ?? "", address: from), to: d.to.map(vp), cc: d.cc.map(vp),
+                             subject: d.subject, text: d.text, date: .now, messageId: VSM.newMessageId(from),
+                             inReplyTo: d.inReplyTo, references: d.references, attachments: d.files)
+        return (m, VSM.buildMime(m))
+    }
+
+    /// A draft already kept on the server: saving replaces it, sending deletes it.
+    func isRemoteDraft(_ id: String?) -> Bool { id.flatMap { snap.rows[$0]?["kind"]?.string } == "draft" }
+
+    /// Saves a draft, encrypted to your own key. Returns its id, the same on every save.
+    @discardableResult
+    func saveDraft(_ d: Draft) async throws -> String {
+        let id = d.id.flatMap { $0.wholeMatch(of: Self.draftId) != nil ? $0 : nil } ?? UUID().uuidString.lowercased()
+        let own = try ownKey(d.from)
+        let (m, raw) = outgoing(d)
+        let copy = try await Task.detached(priority: .userInitiated) {
+            try VSM.sealCopy(raw, summary: VSM.outgoingSummary(m, raw: raw, deliveredTo: []), keys: [own], kind: "draft",
+                             state: VSM.State(read: true, starred: false, folder: "drafts", section: nil), id: id)
+        }.value
+        try await api.json("PUT", "/v1/drafts/\(id)", .object([
+            "wrappedKeys": try JSON(encoding: copy.wrappedKeys), "summary": try JSON(encoding: copy.summary),
+            "body": .string(copy.body), "state": try JSON(encoding: copy.state),
+        ]))
+        return id
+    }
+
+    /// Sends from one of this account's addresses. VaultSpec recipients get a copy encrypted here to their published
+    /// key, checked against its signature first; outside recipients get the message through the Mail server. Either way
+    /// a copy encrypted to your own key goes to Sent. Returns true when every recipient got it end to end.
+    func send(_ d: Draft) async throws -> Bool {
+        let own = try ownKey(d.from)
+        let all = (d.to + d.cc).map { $0.email.trimmingCharacters(in: .whitespaces).lowercased() }
+        guard !all.isEmpty else { throw SendError(message: "Add someone to send to.") }
+        let (m, raw) = outgoing(d)
+        var vaultSpec: [String] = [], outside: [String] = []
+        for a in all {
+            if isVaultSpecAddress(a) { if !vaultSpec.contains(a) { vaultSpec.append(a) } } else if !outside.contains(a) { outside.append(a) }
+        }
+
+        var recipients: [(address: String, id: String, xwing: Data)] = []
+        for address in vaultSpec {
+            let dir: JSON
+            do {
+                let q = address.addingPercentEncoding(withAllowedCharacters: .alphanumerics.union(CharacterSet(charactersIn: "-._~"))) ?? address
+                dir = try await api.json("GET", "/v1/directory?address=\(q)")
+            } catch let e as MailError where e.status == 404 {
+                throw SendError(message: "\(address) doesn't exist.")
+            }
+            let pub: VSP.PublicKeys = try (dir["publicKeys"] ?? .null).decode()
+            let sig: VSP.Signature = try (dir["signature"] ?? .null).decode()
+            guard VSP.verify(pub, VSM.addressKeyMessage(address, pub), sig), let keyId = dir["id"]?.string else {
+                throw SendError(message: "The key published for \(address) isn't valid. Nothing was sent.")
+            }
+            recipients.append((address, keyId, pub.xwing))
+        }
+        let copies = try await Task.detached(priority: .userInitiated) {
+            var list = try recipients.map { r in
+                try VSM.sealCopy(raw, summary: VSM.outgoingSummary(m, raw: raw, deliveredTo: [r.address]), keys: [(r.id, r.xwing)], kind: "inbox")
+            }
+            list.append(try VSM.sealCopy(raw, summary: VSM.outgoingSummary(m, raw: raw, deliveredTo: []), keys: [own], kind: "sent",
+                                         state: VSM.State(read: true, starred: false, folder: "sent", section: nil)))
+            return list
+        }.value
+
+        try await api.json("POST", "/v1/send", .object([
+            "draftId": isRemoteDraft(d.id) ? .string(d.id!) : .null,
+            "from": .string(d.from.lowercased()),
+            "outside": outside.isEmpty ? .null : .object([
+                "recipients": .array(outside.map(JSON.string)),
+                "raw": .string(raw.base64EncodedString()),
+            ]),
+            "copies": try JSON(encoding: copies),
+        ]))
+        return outside.isEmpty
+    }
+
+    /// The decrypted files of an open draft or message, for editing a draft again or forwarding.
+    func outFiles(_ id: String) -> [VSM.OutFile] { (files[id] ?? []).map { VSM.OutFile(name: $0.name, type: $0.type, data: $0.data) } }
+
     // MARK: Sorting settings, shared with the web and Android
 
     private func openSettings(_ sealed: JSON?) throws -> VSM.Settings? {

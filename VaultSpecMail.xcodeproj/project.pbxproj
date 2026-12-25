@@ -10,6 +10,7 @@
 		012FA31E0AAEF3824EE6AD26 /* JSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14EC59255DE5C205915C3B08 /* JSON.swift */; };
 		0146D94B99432C318D803073 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55FA2365B3AE493567465E9 /* SettingsView.swift */; };
 		04B7EEF032F3CD3DBBCE3A2D /* MailStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E543F4189FA433B7B830B4E /* MailStore.swift */; };
+		095B4975A1C3339203A2DE43 /* VSMSend.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4E13AB2FD3E1C22A75A4AAD /* VSMSend.swift */; };
 		0A2CE241EB8C80D0600C0018 /* CryptoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74E81FA789CE8E60667512D1 /* CryptoTests.swift */; };
 		0CD9CBC88ACC29A0273E7B45 /* Tour.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4372177E748ADB55B72A4090 /* Tour.swift */; };
 		12CB8F87FA2D48E5724E4B09 /* SortingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13146ED023CC7A20764F15EF /* SortingView.swift */; };
@@ -20,6 +21,8 @@
 		2F36EE873FF4B5D084F84945 /* VaultSpecMailApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D013985FA026A0B7EE12119 /* VaultSpecMailApp.swift */; };
 		36DE0899D4CCCEB1E1386031 /* MailboxTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B834BE2BD8173ED09D22C5CF /* MailboxTests.swift */; };
 		40008F885235B173479C1389 /* SecurityTint.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D6AA4EE96A64BEF8D2D3EF /* SecurityTint.swift */; };
+		46C7C129E31F2F347363D706 /* Draft.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F014F8B76BFA7F2A8AECBC /* Draft.swift */; };
+		53223BD0C5D31C5AC9EF50F6 /* SendTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44BCDA889DE3231B176F352A /* SendTests.swift */; };
 		59D501D146316BE09201546F /* Mail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 619C77B61619BCA8825E406C /* Mail.swift */; };
 		5B851948C345F73F86A1F0DF /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F48DAF414B71F7F5E9093935 /* Theme.swift */; };
 		63F434AF2C6B278A92111A29 /* mime-vector.json in Resources */ = {isa = PBXBuildFile; fileRef = 1AF541A7EDEFC76EB9D5B686 /* mime-vector.json */; };
@@ -49,6 +52,7 @@
 		F4824F77C7868C9650264773 /* HTML.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0BA2C276622DA21C86ED304 /* HTML.swift */; };
 		FAD40A8854E6E084316A5F9E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A497EACCC18354ED95887578 /* Assets.xcassets */; };
 		FC26CD55F94BFB98D7D7DF60 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50FE25F1C975E73E60E0CDF4 /* Components.swift */; };
+		FDDCB9B1A8225F3002BA11DB /* ComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4385C609A1EE656410B54A05 /* ComposeView.swift */; };
 		FE59CCE5876251F9AF82E931 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B858B94B4FCCF42EBD5412 /* Typography.swift */; };
 /* End PBXBuildFile section */
 
@@ -79,6 +83,8 @@
 		22F8B9A533C525BF1A7EA18F /* SorterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SorterTests.swift; sourceTree = "<group>"; };
 		2FEDD9626B9A2799F4578A88 /* PublicSans-Variable.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "PublicSans-Variable.ttf"; sourceTree = "<group>"; };
 		4372177E748ADB55B72A4090 /* Tour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tour.swift; sourceTree = "<group>"; };
+		4385C609A1EE656410B54A05 /* ComposeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeView.swift; sourceTree = "<group>"; };
+		44BCDA889DE3231B176F352A /* SendTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendTests.swift; sourceTree = "<group>"; };
 		461CC020B48AB3C1A17A373A /* SourceSerif4-Variable.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SourceSerif4-Variable.ttf"; sourceTree = "<group>"; };
 		46956F75F92D1AB44681FFD4 /* MailApi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailApi.swift; sourceTree = "<group>"; };
 		50FE25F1C975E73E60E0CDF4 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
@@ -93,12 +99,14 @@
 		9D07C3009B89F4B3336CB684 /* HtmlBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HtmlBody.swift; sourceTree = "<group>"; };
 		A2B858B94B4FCCF42EBD5412 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
 		A497EACCC18354ED95887578 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A6F014F8B76BFA7F2A8AECBC /* Draft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Draft.swift; sourceTree = "<group>"; };
 		AE71CECE77321DD41F81F4BB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AF61C3771F582E552DCB38E5 /* xwing-vectors.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "xwing-vectors.json"; sourceTree = "<group>"; };
 		B834BE2BD8173ED09D22C5CF /* MailboxTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailboxTests.swift; sourceTree = "<group>"; };
 		BF1AF8D64DB6984E9E8F7275 /* MimeReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MimeReader.swift; sourceTree = "<group>"; };
 		C0D6AA4EE96A64BEF8D2D3EF /* SecurityTint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityTint.swift; sourceTree = "<group>"; };
 		C0FA762F88D4F213F251E13C /* sample-mail.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "sample-mail.json"; sourceTree = "<group>"; };
+		C4E13AB2FD3E1C22A75A4AAD /* VSMSend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VSMSend.swift; sourceTree = "<group>"; };
 		CCC2B3F5547838DD18AC184A /* VSP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VSP.swift; sourceTree = "<group>"; };
 		D0BA2C276622DA21C86ED304 /* HTML.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTML.swift; sourceTree = "<group>"; };
 		D4D7CFB6C4729E88454762D6 /* LiveMail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMail.swift; sourceTree = "<group>"; };
@@ -137,6 +145,7 @@
 			isa = PBXGroup;
 			children = (
 				DF83D9D0CF94AAFA2FE1C93B /* VSM.swift */,
+				C4E13AB2FD3E1C22A75A4AAD /* VSMSend.swift */,
 				CCC2B3F5547838DD18AC184A /* VSP.swift */,
 			);
 			path = Crypto;
@@ -154,6 +163,7 @@
 			isa = PBXGroup;
 			children = (
 				060AF6843BBF5D9C31F6C136 /* Auth.swift */,
+				4385C609A1EE656410B54A05 /* ComposeView.swift */,
 				5C32FA312E7DEA129B73FEC4 /* Drawer.swift */,
 				9D07C3009B89F4B3336CB684 /* HtmlBody.swift */,
 				0B5F86E609911230F2253F3E /* MailApp.swift */,
@@ -191,6 +201,7 @@
 		96D58F7497E37A57FCF86EAF /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				A6F014F8B76BFA7F2A8AECBC /* Draft.swift */,
 				D0BA2C276622DA21C86ED304 /* HTML.swift */,
 				14EC59255DE5C205915C3B08 /* JSON.swift */,
 				D4D7CFB6C4729E88454762D6 /* LiveMail.swift */,
@@ -218,6 +229,7 @@
 				74E81FA789CE8E60667512D1 /* CryptoTests.swift */,
 				B834BE2BD8173ED09D22C5CF /* MailboxTests.swift */,
 				034DFC07A970832D8C791D19 /* MimeTests.swift */,
+				44BCDA889DE3231B176F352A /* SendTests.swift */,
 				22F8B9A533C525BF1A7EA18F /* SorterTests.swift */,
 				096D5547B8DCCD958B6AAD7F /* spec */,
 			);
@@ -393,7 +405,9 @@
 				78F18C2A7F9A507D40632992 /* AccountModel.swift in Sources */,
 				7935D496970A3DF7E50ACBAD /* Auth.swift in Sources */,
 				FC26CD55F94BFB98D7D7DF60 /* Components.swift in Sources */,
+				FDDCB9B1A8225F3002BA11DB /* ComposeView.swift in Sources */,
 				DA1BA0A1DB4C517E37A9C3D9 /* Device.swift in Sources */,
+				46C7C129E31F2F347363D706 /* Draft.swift in Sources */,
 				73EAC8026078ACA9A62B3BB4 /* Drawer.swift in Sources */,
 				F4824F77C7868C9650264773 /* HTML.swift in Sources */,
 				29779203D9CD3E9B8F6B9CDF /* HtmlBody.swift in Sources */,
@@ -418,6 +432,7 @@
 				0CD9CBC88ACC29A0273E7B45 /* Tour.swift in Sources */,
 				FE59CCE5876251F9AF82E931 /* Typography.swift in Sources */,
 				AF1F1733EEA41AC11227E9FF /* VSM.swift in Sources */,
+				095B4975A1C3339203A2DE43 /* VSMSend.swift in Sources */,
 				6BDB0882F906EB59E1E540C2 /* VSP.swift in Sources */,
 				2F36EE873FF4B5D084F84945 /* VaultSpecMailApp.swift in Sources */,
 			);
@@ -430,6 +445,7 @@
 				0A2CE241EB8C80D0600C0018 /* CryptoTests.swift in Sources */,
 				36DE0899D4CCCEB1E1386031 /* MailboxTests.swift in Sources */,
 				99ABA07F9669C2D1E0B036B6 /* MimeTests.swift in Sources */,
+				53223BD0C5D31C5AC9EF50F6 /* SendTests.swift in Sources */,
 				B960ECDE9B627C31C83AB8A7 /* SorterTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

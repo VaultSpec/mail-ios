@@ -22,7 +22,10 @@ final class MailUI {
     var moving: Message?
     var confirmDelete: Message?
     var confirmSignOut = false
-    /// A file of an open message being saved to Files.
+    /// What's being written; nil when the composer is closed.
+    var composing: ComposeRequest?
+
+    func compose(_ draft: Draft = Draft(), title: String = "New message") { composing = ComposeRequest(draft: draft, title: title) }
 
     func say(_ text: String, undo: (() -> Void)? = nil) { toast = Toast(text: text, undo: undo) }
     func later(_ what: String) { say("\(what) comes in a later update.") }
@@ -112,6 +115,20 @@ struct MailApp: View {
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
         }
+        .fullScreenCover(item: $ui.composing) { req in
+            ComposeView(initial: req.draft, title: req.title, addresses: box.live ? box.mine : [box.me.email],
+                        onSend: { d in await send(d) },
+                        onClose: { d in
+                            ui.composing = nil
+                            if let d { Task { await saveDraft(d) } }
+                        },
+                        onDiscard: {
+                            ui.composing = nil
+                            ui.say(req.draft.id != nil ? "Changes discarded. The saved draft is still in Drafts." : "Discarded")
+                        })
+                .overlay { ToastHost(ui: ui, lifted: false) }
+                .themed()
+        }
         .confirmationDialog("Delete forever?", isPresented: Binding(get: { ui.confirmDelete != nil }, set: { if !$0 { ui.confirmDelete = nil } }),
                             titleVisibility: .visible, presenting: ui.confirmDelete) { m in
             Button("Delete forever", role: .destructive) {
@@ -154,6 +171,31 @@ struct MailApp: View {
             ui.say(said)
             live?.problem = nil
         }
+    }
+
+    // MARK: Writing
+
+    /// True once it's sent (the composer closes); false keeps the composer open with what was written.
+    private func send(_ d: Draft) async -> Bool {
+        let said: String?
+        if let live { said = await live.send(d) } else {
+            box.sampleSend(d)
+            said = "Sent (sample: nothing left this \(deviceWord))"
+        }
+        guard let said else { return false }
+        ui.composing = nil
+        if let id = d.id, ui.openId == id { ui.openId = nil }
+        ui.say(said)
+        return true
+    }
+
+    private func saveDraft(_ d: Draft) async {
+        guard let live else {
+            box.sampleDraft(d)
+            ui.say("Draft saved")
+            return
+        }
+        if let said = await live.saveDraft(d) { ui.say(said) } else { ui.compose(d, title: "Draft") }
     }
 
     // MARK: Layouts
