@@ -90,7 +90,9 @@ struct ReaderView: View {
         } else {
             VStack(alignment: .leading, spacing: Space.lg) {
                 ForEach(Array(m.body.enumerated()), id: \.offset) { _, para in
-                    Text(para).font(Fonts.bodyLarge).foregroundStyle(p.body).lineSpacing(3)
+                    // A fake sender's links stay plain text
+                    Text(m.auth?.spoofedVaultSpec == true ? AttributedString(para) : Links.attributed(para))
+                        .font(Fonts.bodyLarge).foregroundStyle(p.body).tint(p.accentText).lineSpacing(3)
                         .fixedSize(horizontal: false, vertical: true)
                         .textSelection(.enabled)
                 }

@@ -14,7 +14,7 @@ final class ImagesAllowed {
 /// A message's HTML in a web view that can't do anything but show it: no JavaScript, no storage, no network until
 /// you allow images for the sender (so a tracking pixel can't tell when you open it), and links open in your browser,
 /// never inside Mail. The HTML was already cleaned on the device (HTML.clean). A plain note reads in the reader's own
-/// colours; mail its sender laid out keeps its light page, on a card.
+/// colours; mail its sender laid out is on a card, recoloured in dark mode unless it's a dark design already.
 struct MailHTMLBody: View {
     let messageId: String
     let html: String
@@ -42,14 +42,16 @@ struct MailHTMLBody: View {
                 .background(p.surface, in: .rect(cornerRadius: Radius.small))
                 .overlay(RoundedRectangle(cornerRadius: Radius.small).stroke(p.outline, lineWidth: 1))
             }
-            let look = designed ? PageLook(background: "#FFFFFF", text: "#16213A", link: "#24448A", padding: "16px")
+            let recoloured = designed && p.dark ? DarkMail.recolour(html, surface: 0x152035, text: 0xEEF1F7) : nil
+            let look = recoloured != nil ? PageLook(background: "#152035", text: "#EEF1F7", link: "#A9BFF2", padding: "16px", dark: true)
+                     : designed ? PageLook(background: "#FFFFFF", text: "#16213A", link: "#24448A", padding: "16px")
                                 : PageLook(background: nil, text: p.dark ? "#C8CFDD" : "#34405A", link: p.dark ? "#A9BFF2" : "#24448A", padding: "0")
-            let page = LockedWebView(page: PageLook.page(html, network: allowed, look: look), network: allowed, opaque: designed, height: $height)
+            let page = LockedWebView(page: PageLook.page(recoloured ?? (designed ? DarkMail.asDrawn(html) : html), network: allowed, look: look), network: allowed, background: !designed ? nil : recoloured != nil ? UIColor(p.surface) : .white, height: $height)
                 .frame(height: height)
                 .id("\(messageId)-\(allowed)-\(p.dark)")
             if designed {
                 page
-                    .background(Color.white, in: .rect(cornerRadius: Radius.large))
+                    .background(recoloured != nil ? p.surface : Color.white, in: .rect(cornerRadius: Radius.large))
                     .clipShape(.rect(cornerRadius: Radius.large))
                     .overlay(RoundedRectangle(cornerRadius: Radius.large).stroke(p.outline, lineWidth: 1))
             } else {
@@ -59,12 +61,13 @@ struct MailHTMLBody: View {
     }
 }
 
-/// The page's colours: a designed message's own light page, or the reader's colours (no background) for a plain note.
+/// The page's colours: a designed message's own page, or the reader's colours (no background) for a plain note.
 private struct PageLook {
     let background: String?
     let text: String
     let link: String
     let padding: String
+    var dark = false
 
     static func page(_ body: String, network: Bool, look: PageLook) -> String {
         let img = network ? "data: https:" : "data:"
@@ -73,7 +76,7 @@ private struct PageLook {
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src \(img); font-src data:">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <style>html,body{margin:0;background:\(look.background ?? "transparent");color:\(look.text)}body{padding:\(look.padding);font:17px/1.55 -apple-system,sans-serif;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
-        img{max-width:100%;height:auto}table{max-width:100%!important}a{color:\(look.link)}</style></head><body>\(body)</body></html>
+        img{max-width:100%;height:auto}table{max-width:100%!important}a{color:\(look.link)}\(look.dark ? "img{filter:drop-shadow(0 0 1px rgba(255,255,255,.7))}" : "")</style></head><body>\(body)</body></html>
         """
     }
 }
@@ -106,7 +109,8 @@ private enum Rules {
 private struct LockedWebView: UIViewRepresentable {
     let page: String
     let network: Bool
-    let opaque: Bool
+    /// The card's colour, or none to show the reader behind it.
+    let background: UIColor?
     @Binding var height: CGFloat
 
     func makeCoordinator() -> Coordinator { Coordinator(height: $height) }
@@ -122,9 +126,9 @@ private struct LockedWebView: UIViewRepresentable {
         config.suppressesIncrementalRendering = true
         let view = WKWebView(frame: .zero, configuration: config)
         view.navigationDelegate = context.coordinator
-        view.isOpaque = opaque
-        view.backgroundColor = opaque ? .white : .clear
-        view.scrollView.backgroundColor = opaque ? .white : .clear
+        view.isOpaque = background != nil
+        view.backgroundColor = background ?? .clear
+        view.scrollView.backgroundColor = background ?? .clear
         view.scrollView.isScrollEnabled = false
         view.scrollView.bounces = false
         view.allowsLinkPreview = false

@@ -242,7 +242,12 @@ nonisolated enum HTML {
             }
             switch t {
             case .text(let s):
-                if !inHead { body += escape(decodeEntities(s)) }
+                guard !inHead else { continue }
+                let plain = decodeEntities(s)
+                // Addresses written out in the text become links, as in a plain message
+                body += stack.contains("a") ? escape(plain) : Links.find(plain).map { span in
+                    span.url.map { "<a href=\"\(escape($0, attribute: true))\">\(escape(span.text))</a>" } ?? escape(span.text)
+                }.joined()
             case .raw(let name, let content):
                 guard name == "style" else { continue }
                 // Can't end the element early: it was cut at its own end tag
@@ -281,8 +286,9 @@ nonisolated enum HTML {
         #"<table|<img|\sbgcolor\s*=|\sbackground\s*=|background(-color|-image)?\s*:|<font[^>]*\scolor\s*=|style\s*=\s*["'][^"']*(^|[;\s"'])color\s*:"#
     ).ignoresCase()
 
-    /// Mail its sender laid out (tables, colours, images) is drawn for a light page, so it keeps one. A plain note, like
-    /// most mail people write, has none of that and reads in the reader's own colours instead.
+    /// Mail its sender laid out (tables, colours, images) is drawn for a light page, so it gets its own card: light, or
+    /// recoloured (DarkMail) in dark mode. A plain note, like most mail people write, has none of that and reads in the
+    /// reader's own colours instead.
     static func isDesigned(_ html: String) -> Bool { html.contains(designedPattern) }
 
     nonisolated(unsafe) private static let remotePattern = try! Regex(#"(src|background)\s*=\s*["']?\s*https?:|url\(\s*["']?\s*https?:"#).ignoresCase()

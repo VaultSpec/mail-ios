@@ -173,6 +173,31 @@ struct MimeTests {
         #expect(!HTML.hasRemote(#"<img src="data:image/png;base64,AA">"#))
     }
 
+    @Test func addressesInTextAreLinks() {
+        #expect(Links.find("Portal: https://d-1.awsapps.com/start/ or www.example.com, or write to help@example.com.") == [
+            .init(text: "Portal: "), .init(text: "https://d-1.awsapps.com/start/", url: "https://d-1.awsapps.com/start/"),
+            .init(text: " or "), .init(text: "www.example.com", url: "https://www.example.com"),
+            .init(text: ", or write to "), .init(text: "help@example.com", url: "mailto:help@example.com"), .init(text: "."),
+        ])
+        #expect(Links.find("(see https://example.com/a_(b)).").map(\.url) == [nil, "https://example.com/a_(b)", nil])
+        #expect(Links.find("No links, javascript:alert(1), http://").allSatisfy { $0.url == nil })
+        #expect(HTML.clean("<p>See https://example.com/?a=1&amp;b=2 now</p>") ==
+            #"<p>See <a href="https://example.com/?a=1&amp;b=2">https://example.com/?a=1&amp;b=2</a> now</p>"#)
+        #expect(HTML.clean(#"<a href="https://example.com/x"><b>https://example.com</b></a>"#) == #"<a href="https://example.com/x"><b>https://example.com</b></a>"#)
+    }
+
+    @Test func laidOutMailInDarkColours() {
+        func dark(_ html: String) -> String? { DarkMail.recolour(html, surface: 0x152035, text: 0xEEF1F7) }
+        // White becomes the card, black the text; a hue stays
+        #expect(dark(##"<td bgcolor="#ffffff" style="color:#000;padding:4px">Hi #fff</td>"##) == #"<td bgcolor="rgb(21,32,53)" style="color:rgb(238,241,247);padding:4px">Hi #fff</td>"#)
+        #expect(dark("<style>#fff a{color:black}@media (prefers-color-scheme: dark){a{color:red}}</style>")?.hasPrefix("<style>#fff a{color:rgb(238,241,247)}@media (x-color-scheme: dark)") == true)
+        // Addresses and other properties are left alone
+        let picture = #"<td style="background:url(https://example.com/a.png#fff);white-space:nowrap">color: red</td>"#
+        #expect(dark(picture) == picture)
+        // Already dark: shown as sent
+        #expect(dark(##"<table bgcolor="#111111"><tr><td style="background:#fff">x</td></tr></table>"##) == nil)
+    }
+
     @Test func styleCantEscapeItsElement() {
         let clean = HTML.clean("<style>p{}</STYLE ><script>alert(1)</script><p>x</p>")
         #expect(!clean.contains("alert"))

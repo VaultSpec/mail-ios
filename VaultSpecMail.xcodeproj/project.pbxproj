@@ -67,6 +67,8 @@
 		E7B298451D6934AEEAA0D950 /* JSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14EC59255DE5C205915C3B08 /* JSON.swift */; };
 		EFA90F664FE95F6A391CC640 /* Icons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EC3A339995E633FC753D854 /* Icons.swift */; };
 		F4824F77C7868C9650264773 /* HTML.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0BA2C276622DA21C86ED304 /* HTML.swift */; };
+		C1CC0CC710ECE47FCA9EEBDF /* DarkMail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B67FA74BEDEF3D48BFCB361 /* DarkMail.swift */; };
+		097E0C9CFD3013E46A094023 /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5E61764D0696C79D7811F23 /* Links.swift */; };
 		F6F79F936DB063BF3F4F721F /* AccountOps.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F025F0822106A6C4E3FF14 /* AccountOps.swift */; };
 		FAD40A8854E6E084316A5F9E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A497EACCC18354ED95887578 /* Assets.xcassets */; };
 		FC26CD55F94BFB98D7D7DF60 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50FE25F1C975E73E60E0CDF4 /* Components.swift */; };
@@ -169,6 +171,8 @@
 		CD9BE27E2FA712382D4F902B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		D0564416158FDE0664D67C90 /* IBMPlexMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Regular.ttf"; sourceTree = "<group>"; };
 		D0BA2C276622DA21C86ED304 /* HTML.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTML.swift; sourceTree = "<group>"; };
+		6B67FA74BEDEF3D48BFCB361 /* DarkMail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DarkMail.swift; sourceTree = "<group>"; };
+		C5E61764D0696C79D7811F23 /* Links.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Links.swift; sourceTree = "<group>"; };
 		D4D7CFB6C4729E88454762D6 /* LiveMail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMail.swift; sourceTree = "<group>"; };
 		DCB6442DD6903C355178864E /* AccountModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountModel.swift; sourceTree = "<group>"; };
 		DF83D9D0CF94AAFA2FE1C93B /* VSM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VSM.swift; sourceTree = "<group>"; };
@@ -284,6 +288,8 @@
 				A5F025F0822106A6C4E3FF14 /* AccountOps.swift */,
 				A6F014F8B76BFA7F2A8AECBC /* Draft.swift */,
 				D0BA2C276622DA21C86ED304 /* HTML.swift */,
+				6B67FA74BEDEF3D48BFCB361 /* DarkMail.swift */,
+				C5E61764D0696C79D7811F23 /* Links.swift */,
 				14EC59255DE5C205915C3B08 /* JSON.swift */,
 				D4D7CFB6C4729E88454762D6 /* LiveMail.swift */,
 				619C77B61619BCA8825E406C /* Mail.swift */,
@@ -567,6 +573,8 @@
 				46C7C129E31F2F347363D706 /* Draft.swift in Sources */,
 				73EAC8026078ACA9A62B3BB4 /* Drawer.swift in Sources */,
 				F4824F77C7868C9650264773 /* HTML.swift in Sources */,
+				C1CC0CC710ECE47FCA9EEBDF /* DarkMail.swift in Sources */,
+				097E0C9CFD3013E46A094023 /* Links.swift in Sources */,
 				29779203D9CD3E9B8F6B9CDF /* HtmlBody.swift in Sources */,
 				EFA90F664FE95F6A391CC640 /* Icons.swift in Sources */,
 				012FA31E0AAEF3824EE6AD26 /* JSON.swift in Sources */,
